@@ -12,6 +12,7 @@ public class PlayerController : MonoBehaviour
     private bool inAir;
     private bool dashing = false;
     private int airborneDashCount = 0;
+    private bool rushing = false;
 
     public float moveSpeed = 1f;
     public float gravityValue = -9.81f;
@@ -20,6 +21,9 @@ public class PlayerController : MonoBehaviour
     public float jumpBufferTime = 0.1f;
     public float dashForce = 10f;
     public float wallJumpAngle = 45f;
+    public float pogoRadius = 5f;
+    public float pogoAngleTolerance = 30f;
+    public float pogoSpeed = 5f;
 
     public bool canJump
     {
@@ -63,11 +67,7 @@ public class PlayerController : MonoBehaviour
         else
         {
             animator.SetTrigger("Wall Jump");
-            moveInput = Vector2.zero;
-            float v_comp = (Mathf.Sqrt(jumpHeight * -2f * gravityValue)) * (Mathf.Sqrt(2f) / 2f);
-            velocity.x = v_comp * (characterController.collisionState.left ? 1f : -1f);
-            velocity.y = v_comp * 1.5f;
-            StartCoroutine(WaitForEndOfJump());
+            SideJump(characterController.collisionState.left);
         }
     }
 
@@ -95,6 +95,15 @@ public class PlayerController : MonoBehaviour
         }
 
         velocity = Vector2.zero;
+    }
+
+    private void SideJump(bool left)
+    {
+        moveInput = Vector2.zero;
+        float v_comp = (Mathf.Sqrt(jumpHeight * -2f * gravityValue)) * (Mathf.Sqrt(2f) / 2f);
+        velocity.x = v_comp * (left ? 1f : -1f);
+        velocity.y = v_comp * 1.5f;
+        StartCoroutine(WaitForEndOfJump());
     }
 
     public void OnDash(InputAction.CallbackContext context)
@@ -131,6 +140,63 @@ public class PlayerController : MonoBehaviour
         velocity = Vector2.zero;
     }
 
+    public void OnAttack(InputAction.CallbackContext context)
+    {
+        if (!context.performed || characterController.isGrounded)
+            return;
+
+        float inputAngle = Mathf.Atan2(moveInput.y, moveInput.x) * Mathf.Rad2Deg;
+
+        Collider2D[] colliders = Physics2D.OverlapCircleAll(transform.position, pogoRadius);
+        GameObject target = null;
+        foreach (Collider2D collider in colliders)
+        {
+            if (collider.gameObject.CompareTag("Enemy"))
+            {
+                Vector2 vec =
+                    new Vector2(collider.transform.position.x, collider.transform.position.y)
+                    - new Vector2(transform.position.x, transform.position.y);
+                vec.Normalize();
+
+                float enemyAngle = Mathf.Atan2(vec.y, vec.x) * Mathf.Rad2Deg;
+
+                if ((enemyAngle - inputAngle) <= pogoAngleTolerance)
+                {
+                    target = collider.gameObject;
+                    break;
+                }
+            }
+        }
+
+        if (target == null)
+            return;
+
+        bool left = (transform.position.x - target.transform.position.x) < 0;
+        //transform.position = target.transform.position + (Vector3.up * playerHeight);
+
+        StartCoroutine(DoPogoRush(target, left));
+    }
+
+    private IEnumerator DoPogoRush(GameObject target, bool left)
+    {
+        rushing = true;
+
+        Vector3 targetPosition = target.transform.position + (Vector3.up * playerHeight);
+        Vector3 _v = targetPosition - transform.position;
+        Vector2 targetVelocity = new Vector2(_v.x, _v.y);
+
+        velocity = targetVelocity * pogoSpeed;
+
+        while ((targetPosition - transform.position).magnitude >= 1f)
+        {
+            yield return null;
+        }
+
+        SideJump(left);
+
+        rushing = false;
+    }
+
     void FixedUpdate()
     {
         if (characterController.isGrounded)
@@ -148,12 +214,13 @@ public class PlayerController : MonoBehaviour
         }
 
         // Apply gravity
-        velocity.y += gravityValue * Time.deltaTime;
+        if (!rushing)
+            velocity.y += gravityValue * Time.deltaTime;
 
         Vector2 finalMove =
             velocity
             + (
-                dashing || (velocity.x != 0f)
+                rushing || dashing || (velocity.x != 0f)
                     ? Vector2.zero
                     : new Vector2(moveInput.x, 0f) * moveSpeed
             );
@@ -178,5 +245,10 @@ public class PlayerController : MonoBehaviour
             inAir = true;
 
         animator.SetBool("Falling", finalMove.y < 0 && !characterController.isGrounded);
+    }
+
+    void Update()
+    {
+        Debug.DrawRay(transform.position, moveInput * pogoRadius, Color.green, Time.deltaTime);
     }
 }
