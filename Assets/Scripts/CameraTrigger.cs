@@ -2,8 +2,6 @@ using UnityEngine;
 
 public class CameraTrigger : MonoBehaviour
 {
-    // TEMPORARY FOR TESTING
-
     // New Camera Position
     [SerializeField]
     private GameObject newLocation;
@@ -27,6 +25,27 @@ public class CameraTrigger : MonoBehaviour
     // Camera Controller
     [SerializeField]
     private CameraController cameraController;
+    private new Collider2D collider;
+
+    private void OnValidate()
+    {
+        collider = GetComponent<Collider2D>();
+    }
+
+    private void OnDrawGizmos()
+    {
+        Gizmos.color = new Color(1f, 0f, 0f, 0.25f);
+        Gizmos.DrawCube(collider.bounds.center, collider.bounds.size);
+        if (newLocation == null)
+        {
+            if (!trackPlayer) Gizmos.DrawIcon(transform.position, "warning");
+        } else
+        {
+            Gizmos.color = Color.darkRed;
+            Rect rect = Camera.main.GetScreenRect();
+            Gizmos.DrawWireCube(newLocation.transform.position, rect.size);
+        }
+    }
 
     // When the player enters the trigger, we move the camera to follow
     private void OnTriggerEnter2D(Collider2D collision)
