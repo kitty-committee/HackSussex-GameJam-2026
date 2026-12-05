@@ -40,8 +40,7 @@ public class PlayerController : MonoBehaviour
 
     public void OnMove(InputAction.CallbackContext context)
     {
-        if (context.performed)
-            moveInput = context.ReadValue<Vector2>();
+        moveInput = context.ReadValue<Vector2>();
     }
 
     public void OnJump(InputAction.CallbackContext context)
@@ -55,6 +54,7 @@ public class PlayerController : MonoBehaviour
         if (
             (!characterController.collisionState.left && !characterController.collisionState.right)
             || (characterController.collisionState.left && characterController.collisionState.right)
+            || characterController.isGrounded
         )
         {
             animator.SetTrigger("Jump");
@@ -142,12 +142,21 @@ public class PlayerController : MonoBehaviour
             // Reset the airborneDashCount
             airborneDashCount = 0;
         }
+        else if (characterController.collisionState.above)
+        {
+            velocity.y = 0f;
+        }
 
         // Apply gravity
         velocity.y += gravityValue * Time.deltaTime;
 
         Vector2 finalMove =
-            velocity + (dashing ? Vector2.zero : new Vector2(moveInput.x, 0f) * moveSpeed);
+            velocity
+            + (
+                dashing || (velocity.x != 0f)
+                    ? Vector2.zero
+                    : new Vector2(moveInput.x, 0f) * moveSpeed
+            );
         characterController.move(finalMove * Time.deltaTime);
 
         if (finalMove.x > 0)
