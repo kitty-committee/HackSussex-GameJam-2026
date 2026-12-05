@@ -28,7 +28,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 2, y: 25.380436, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -91,3 +91,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a7f97e3495d66e241bb9c05d883910d4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  newLocation: {fileID: 0}
+  canFollowX: 1
+  canFollowY: 1
+  minX: -1000
+  minY: -1000
+  maxX: 1000
+  maxY: 1000
+  trackPlayer: 0
+  cameraController: {fileID: 6792919357230560393, guid: 0c04661e6b3f3444a857f2824fcdf8c6, type: 3}
