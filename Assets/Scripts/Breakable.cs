@@ -20,8 +20,8 @@ public class Breakable : MonoBehaviour
         if (breakEffect != null)
         {
             breakEffect.Play();
-            main.gameObject.GetComponent<ScreenShake>().isShaking = true;
+            Camera.main.GetComponent<CameraController>().shakeTime = 0.25f;
         }
-        this.gameObject.SetActive(false);
+        Destroy(this);
     }
 }

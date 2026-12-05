@@ -1,8 +1,17 @@
-using System;
+using System.Collections;
 using UnityEngine;
 
 public class CameraController : MonoBehaviour
 {
+
+    [SerializeField]
+    private GameObject MainCamera;
+    private Vector3 originalPosition;
+
+    [SerializeField]
+    private float shakeIntensity = 1.0f;
+    public float shakeTime;
+
     // Object for the Camera to track
     public GameObject objectToTrack;
     // Allow/Disallow Camera to follow certain Axis
@@ -23,8 +32,6 @@ public class CameraController : MonoBehaviour
     private Vector3 tempPosition;
     // Current Velocity
     private Vector3 velocity = Vector3.zero;
-    //
-    private bool snappedBack = false;
 
     // Update is called once per frame
     void Update()
@@ -49,5 +56,12 @@ public class CameraController : MonoBehaviour
             transform.position = Vector3.SmoothDamp(transform.position, target, ref velocity, dampTime);
 
         }
+        if (shakeTime > 0)
+        {
+            shakeTime -= Time.deltaTime;
+            transform.position += Random.insideUnitSphere * shakeIntensity;
+
+        }
     }
 }
+
