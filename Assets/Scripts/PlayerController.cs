@@ -7,6 +7,9 @@ public class PlayerController : MonoBehaviour
     private Vector2 velocity = Vector2.zero;
     private Vector2 moveVector = Vector2.zero;
     private CharacterController2D characterController;
+    private new SpriteRenderer renderer;
+    private Animator animator;
+    private bool inAir;
 
     public float moveSpeed = 1f;
     public float gravityValue = -9.81f;
@@ -22,6 +25,8 @@ public class PlayerController : MonoBehaviour
     void Start()
     {
         characterController = GetComponent<CharacterController2D>();
+        renderer = GetComponent<SpriteRenderer>();
+        animator = GetComponent<Animator>();
     }
 
     public void OnMove(InputAction.CallbackContext context)
@@ -36,6 +41,7 @@ public class PlayerController : MonoBehaviour
 
     private void DoJump()
     {
+        animator.SetTrigger("Jump");
         velocity.y = Mathf.Sqrt(jumpHeight * -2f * gravityValue);
     }
 
@@ -57,6 +63,7 @@ public class PlayerController : MonoBehaviour
 
     void FixedUpdate()
     {
+
         if (characterController.isGrounded)
         {
             // Applying slight downward velocity to keep grounded value stable
@@ -69,5 +76,22 @@ public class PlayerController : MonoBehaviour
 
         Vector2 finalMove = velocity + moveVector * moveSpeed;
         characterController.move(finalMove * Time.deltaTime);
+
+        if (finalMove.x > 0) renderer.flipX = true;
+        else if (finalMove.x < 0) renderer.flipX = false;
+
+        animator.SetFloat("Speed", Mathf.Abs(finalMove.x));
+
+        if (inAir)
+        {
+            if (characterController.isGrounded)
+            {
+                inAir = false;
+                animator.SetTrigger("Land");
+            }
+        }
+        else if (!characterController.isGrounded) inAir = true;
+
+            animator.SetBool("Falling", finalMove.y < 0 && !characterController.isGrounded);
     }
 }

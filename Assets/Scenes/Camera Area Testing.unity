@@ -1160,6 +1160,10 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6833140715379569739, guid: f61ca49dfb69f6d4ba4e6d2d16c0edee, type: 3}
+      propertyPath: newLocation
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6833140715379569739, guid: f61ca49dfb69f6d4ba4e6d2d16c0edee, type: 3}
       propertyPath: trackPlayer
       value: 1
       objectReference: {fileID: 0}
