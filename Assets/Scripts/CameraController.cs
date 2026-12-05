@@ -34,7 +34,7 @@ public class CameraController : MonoBehaviour
     private Vector3 velocity = Vector3.zero;
 
     // Update is called once per frame
-    void Update()
+    void FixedUpdate()
     {
         if (objectToTrack != null)
         {
@@ -51,9 +51,12 @@ public class CameraController : MonoBehaviour
                 y = objectToTrack.transform.position.y;
                 y = Mathf.Clamp(y, minY, maxY);
             }
+
             target.Set(x, y, -10);
-            
+
             transform.position = Vector3.SmoothDamp(transform.position, target, ref velocity, dampTime);
+            //if (Vector2.Distance(target, transform.position) < 1) transform.position = target;
+            //else transform.position = Vector3.SmoothDamp(transform.position, target, ref velocity, dampTime);
 
         }
         if (shakeTime > 0)
