@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: c1548e5945a74d840b9900c218f38c11
+guid: 96db1ebb49912bd4a93f4d9d54855771
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -3906637749126182337
-    second: TempTile_0
+      213: -6127201373498190486
+    second: Stone_Brick_Backwall_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -126,7 +126,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: TempTile_0
+      name: Stone_Brick_Backwall_0
       rect:
         serializedVersion: 2
         x: 0
@@ -141,8 +141,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: f3ac3395aa5d8c9c0800000000000000
-      internalID: -3906637749126182337
+      spriteID: a65da5960dec7faa0800000000000000
+      internalID: -6127201373498190486
       vertices: []
       indices: 
       edges: []
@@ -161,7 +161,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      TempTile_0: -3906637749126182337
+      Stone_Brick_Backwall_0: -6127201373498190486
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
