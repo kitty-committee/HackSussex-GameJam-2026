@@ -292,13 +292,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fdc71f2214ae6e691b44132587c5d05a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
-  moveSpeed: 8
-  gravityValue: -36.1
-  jumpHeight: 4.53
+  moveSpeed: 12.2
+  gravityValue: -49.9
+  jumpHeight: 5.36
   playerHeight: 2
   jumpBufferTime: 0.1
   dashForce: 10
-  wallJumpAngle: 82.5
+  wallJumpAngle: 45
 --- !u!114 &5470158894952523749
 MonoBehaviour:
   m_ObjectHideFlags: 0
