@@ -45,15 +45,16 @@ public class PlayerController : MonoBehaviour
 
     public void OnJump(InputAction.CallbackContext context)
     {
-        StartCoroutine(JumpTimer());
+        if (context.performed)
+            StartCoroutine(JumpTimer());
     }
 
     private void DoJump()
     {
-
         if (
             (!characterController.collisionState.left && !characterController.collisionState.right)
             || (characterController.collisionState.left && characterController.collisionState.right)
+            || characterController.isGrounded
         )
         {
             animator.SetTrigger("Jump");
@@ -63,14 +64,9 @@ public class PlayerController : MonoBehaviour
         {
             animator.SetTrigger("Wall Jump");
             moveInput = Vector2.zero;
-            float v_x =
-                (Mathf.Sqrt(jumpHeight * -2f * gravityValue))
-                * Mathf.Cos(wallJumpAngle * Mathf.Deg2Rad);
-            float v_y =
-                (Mathf.Sqrt(jumpHeight * -2f * gravityValue))
-                * Mathf.Sin(wallJumpAngle * Mathf.Deg2Rad);
-            velocity.x = v_x * (characterController.collisionState.left ? 1f : -1f);
-            velocity.y = v_y;
+            float v_comp = (Mathf.Sqrt(jumpHeight * -2f * gravityValue)) * (Mathf.Sqrt(2f) / 2f);
+            velocity.x = v_comp * (characterController.collisionState.left ? 1f : -1f);
+            velocity.y = v_comp * 1.5f;
             StartCoroutine(WaitForEndOfJump());
         }
     }
@@ -83,7 +79,7 @@ public class PlayerController : MonoBehaviour
             if (canJump)
             {
                 DoJump();
-                yield break;
+                break;
             }
 
             yield return new WaitForFixedUpdate();
@@ -103,6 +99,9 @@ public class PlayerController : MonoBehaviour
 
     public void OnDash(InputAction.CallbackContext context)
     {
+        if (!context.performed)
+            return;
+
         if (dashing)
             return;
 
@@ -134,7 +133,6 @@ public class PlayerController : MonoBehaviour
 
     void FixedUpdate()
     {
-
         if (characterController.isGrounded)
         {
             // Applying slight downward velocity to keep grounded value stable
@@ -144,16 +142,27 @@ public class PlayerController : MonoBehaviour
             // Reset the airborneDashCount
             airborneDashCount = 0;
         }
+        else if (characterController.collisionState.above)
+        {
+            velocity.y = 0f;
+        }
 
         // Apply gravity
         velocity.y += gravityValue * Time.deltaTime;
 
         Vector2 finalMove =
-            velocity + (dashing ? Vector2.zero : new Vector2(moveInput.x, 0f) * moveSpeed);
+            velocity
+            + (
+                dashing || (velocity.x != 0f)
+                    ? Vector2.zero
+                    : new Vector2(moveInput.x, 0f) * moveSpeed
+            );
         characterController.move(finalMove * Time.deltaTime);
 
-        if (finalMove.x > 0) renderer.flipX = true;
-        else if (finalMove.x < 0) renderer.flipX = false;
+        if (finalMove.x > 0)
+            renderer.flipX = true;
+        else if (finalMove.x < 0)
+            renderer.flipX = false;
 
         animator.SetFloat("Speed", Mathf.Abs(finalMove.x));
 
@@ -165,8 +174,9 @@ public class PlayerController : MonoBehaviour
                 animator.SetTrigger("Land");
             }
         }
-        else if (!characterController.isGrounded) inAir = true;
+        else if (!characterController.isGrounded)
+            inAir = true;
 
-            animator.SetBool("Falling", finalMove.y < 0 && !characterController.isGrounded);
+        animator.SetBool("Falling", finalMove.y < 0 && !characterController.isGrounded);
     }
 }
