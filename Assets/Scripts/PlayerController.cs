@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -11,6 +12,12 @@ public class PlayerController : MonoBehaviour
     public float gravityValue = -9.81f;
     public float jumpHeight = 5f;
     public float playerHeight = 2f;
+    public float jumpBufferTime = 0.1f;
+
+    public bool canJump
+    {
+        get { return characterController.isGrounded; }
+    }
 
     void Start()
     {
@@ -24,9 +31,27 @@ public class PlayerController : MonoBehaviour
 
     public void OnJump(InputAction.CallbackContext context)
     {
-        if (characterController.isGrounded)
+        StartCoroutine(JumpTimer());
+    }
+
+    private void DoJump()
+    {
+        velocity.y = Mathf.Sqrt(jumpHeight * -2f * gravityValue);
+    }
+
+    private IEnumerator JumpTimer()
+    {
+        float timeElapsed = 0f;
+        while (timeElapsed < jumpBufferTime)
         {
-            velocity.y = Mathf.Sqrt(jumpHeight * -2f * gravityValue);
+            if (canJump)
+            {
+                DoJump();
+                yield break;
+            }
+
+            yield return new WaitForFixedUpdate();
+            timeElapsed += Time.fixedDeltaTime;
         }
     }
 
