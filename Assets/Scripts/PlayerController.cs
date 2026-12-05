@@ -19,7 +19,12 @@ public class PlayerController : MonoBehaviour
 
     public bool canJump
     {
-        get { return characterController.isGrounded; }
+        get
+        {
+            return characterController.isGrounded
+                || characterController.collisionState.left
+                || characterController.collisionState.right;
+        }
     }
 
     void Start()
@@ -39,7 +44,21 @@ public class PlayerController : MonoBehaviour
 
     private void DoJump()
     {
-        velocity.y = Mathf.Sqrt(jumpHeight * -2f * gravityValue);
+        if (
+            (!characterController.collisionState.left && !characterController.collisionState.right)
+            || (characterController.collisionState.left && characterController.collisionState.right)
+        )
+        {
+            velocity.y = Mathf.Sqrt(jumpHeight * -2f * gravityValue);
+        }
+        else
+        {
+            moveInput = Vector2.zero;
+            float v_comp = (Mathf.Sqrt(jumpHeight * -2f * gravityValue)) * (Mathf.Sqrt(2f) / 2f);
+            velocity.x = v_comp * (characterController.collisionState.left ? 1f : -1f);
+            velocity.y = v_comp;
+            StartCoroutine(WaitForEndOfJump());
+        }
     }
 
     private IEnumerator JumpTimer()
@@ -56,6 +75,16 @@ public class PlayerController : MonoBehaviour
             yield return new WaitForFixedUpdate();
             timeElapsed += Time.fixedDeltaTime;
         }
+    }
+
+    private IEnumerator WaitForEndOfJump()
+    {
+        while (!characterController.isGrounded)
+        {
+            yield return null;
+        }
+
+        velocity = Vector2.zero;
     }
 
     public void OnDash(InputAction.CallbackContext context)
