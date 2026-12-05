@@ -540,6 +540,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2350968315714173249, guid: e2b5b7c68985c2e828ae1e3dcb9e4410, type: 3}
+      propertyPath: wallJumpAngle
+      value: 45
+      objectReference: {fileID: 0}
     - target: {fileID: 4858875005225928207, guid: e2b5b7c68985c2e828ae1e3dcb9e4410, type: 3}
       propertyPath: m_Name
       value: Player
