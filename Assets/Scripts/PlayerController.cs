@@ -16,6 +16,7 @@ public class PlayerController : MonoBehaviour
     public float playerHeight = 2f;
     public float jumpBufferTime = 0.1f;
     public float dashForce = 10f;
+    public float wallJumpAngle = 45f;
 
     public bool canJump
     {
@@ -54,9 +55,14 @@ public class PlayerController : MonoBehaviour
         else
         {
             moveInput = Vector2.zero;
-            float v_comp = (Mathf.Sqrt(jumpHeight * -2f * gravityValue)) * (Mathf.Sqrt(2f) / 2f);
-            velocity.x = v_comp * (characterController.collisionState.left ? 1f : -1f);
-            velocity.y = v_comp;
+            float v_x =
+                (Mathf.Sqrt(jumpHeight * -2f * gravityValue))
+                * Mathf.Cos(wallJumpAngle * Mathf.Deg2Rad);
+            float v_y =
+                (Mathf.Sqrt(jumpHeight * -2f * gravityValue))
+                * Mathf.Sin(wallJumpAngle * Mathf.Deg2Rad);
+            velocity.x = v_x * (characterController.collisionState.left ? 1f : -1f);
+            velocity.y = v_y;
             StartCoroutine(WaitForEndOfJump());
         }
     }
