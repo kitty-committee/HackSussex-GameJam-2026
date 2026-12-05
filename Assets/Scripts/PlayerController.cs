@@ -5,14 +5,17 @@ using UnityEngine.InputSystem;
 public class PlayerController : MonoBehaviour
 {
     private Vector2 velocity = Vector2.zero;
-    private Vector2 moveVector = Vector2.zero;
+    private Vector2 moveInput = Vector2.zero;
     private CharacterController2D characterController;
+    private bool dashing = false;
+    private int airborneDashCount = 0;
 
     public float moveSpeed = 1f;
     public float gravityValue = -9.81f;
     public float jumpHeight = 5f;
     public float playerHeight = 2f;
     public float jumpBufferTime = 0.1f;
+    public float dashForce = 10f;
 
     public bool canJump
     {
@@ -26,7 +29,7 @@ public class PlayerController : MonoBehaviour
 
     public void OnMove(InputAction.CallbackContext context)
     {
-        moveVector = new Vector2(context.ReadValue<Vector2>().x, 0f);
+        moveInput = context.ReadValue<Vector2>();
     }
 
     public void OnJump(InputAction.CallbackContext context)
@@ -55,6 +58,37 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    public void OnDash(InputAction.CallbackContext context)
+    {
+        if (dashing)
+            return;
+
+        if (!characterController.isGrounded)
+        {
+            if (airborneDashCount > 0)
+                return;
+            else
+                airborneDashCount++;
+        }
+
+        velocity += dashForce * moveInput;
+        StartCoroutine(DoDash());
+    }
+
+    private IEnumerator DoDash()
+    {
+        dashing = true;
+        yield return new WaitForSeconds(0.5f);
+        dashing = false;
+
+        while (!characterController.isGrounded)
+        {
+            yield return null;
+        }
+
+        velocity = Vector2.zero;
+    }
+
     void FixedUpdate()
     {
         if (characterController.isGrounded)
@@ -62,12 +96,16 @@ public class PlayerController : MonoBehaviour
             // Applying slight downward velocity to keep grounded value stable
             if (velocity.y < -2f)
                 velocity.y = -2f;
+
+            // Reset the airborneDashCount
+            airborneDashCount = 0;
         }
 
         // Apply gravity
         velocity.y += gravityValue * Time.deltaTime;
 
-        Vector2 finalMove = velocity + moveVector * moveSpeed;
+        Vector2 finalMove =
+            velocity + (dashing ? Vector2.zero : new Vector2(moveInput.x, 0f) * moveSpeed);
         characterController.move(finalMove * Time.deltaTime);
     }
 }
