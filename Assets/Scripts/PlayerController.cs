@@ -9,6 +9,7 @@ public class PlayerController : MonoBehaviour
 
     public ParticleSystem runningParticles;
     public ParticleSystem waterParticles;
+    public GameObject dashParticles;
 
     private Vector2 velocity = Vector2.zero;
     private Vector2 moveInput = Vector2.zero;
@@ -183,10 +184,27 @@ public class PlayerController : MonoBehaviour
                 airborneDashCount++;
         }
 
+        GameObject ps = Instantiate(
+            dashParticles,
+            transform.position,
+            Quaternion.Euler(new Vector3(0f, renderer.flipX ? 0f : 180f, 0f))
+        );
+        StartCoroutine(KillParticleSystem(ps.GetComponent<ParticleSystem>()));
+
         velocity += new Vector2(dashForce.x * moveInput.x, dashForce.y * moveInput.y);
         int randomIndex = Random.Range(0, dashSound.Count);
         AudioClip randomSoundEffect = dashSound[randomIndex];
         AudioSource.PlayClipAtPoint(randomSoundEffect, transform.position);
+    }
+
+    private IEnumerator KillParticleSystem(ParticleSystem ps)
+    {
+        while (ps.isPlaying)
+        {
+            yield return null;
+        }
+
+        Destroy(ps.gameObject);
     }
 
     public void OnAttack(InputAction.CallbackContext context)
