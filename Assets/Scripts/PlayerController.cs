@@ -53,11 +53,22 @@ public class PlayerController : MonoBehaviour
     [SerializeField]
     private List<AudioClip> landSound;
 
+    [SerializeField]
+    private List<AudioClip> wetSound;
+
+    [SerializeField]
+    private List<AudioClip> stoneSound;
+
     [Header("Element abilities")]
     public bool wind = false;
     public bool fire = false;
     public bool stone = false;
     public bool water = false;
+
+    [SerializeField] private List<AudioClip> waterSound;
+    [SerializeField] private List<AudioClip> stepSound;
+    [SerializeField] private float footstepPeriod;
+    private float footstepCounter;
 
     public bool canJump
     {
@@ -83,6 +94,7 @@ public class PlayerController : MonoBehaviour
         renderer = GetComponent<SpriteRenderer>();
         animator = GetComponent<Animator>();
         attackHandler = GetComponent<AttackHandler>();
+        footstepCounter = footstepPeriod;
     }
 
     public void OnMove(InputAction.CallbackContext context)
@@ -274,6 +286,9 @@ public class PlayerController : MonoBehaviour
             return;
 
         isStone = !isStone;
+        int randomIndex = Random.Range(0, stoneSound.Count);
+        AudioClip randomSoundEffect = stoneSound[randomIndex];
+        AudioSource.PlayClipAtPoint(randomSoundEffect, transform.position);
     }
 
     public void OnWater(InputAction.CallbackContext context)
@@ -294,6 +309,9 @@ public class PlayerController : MonoBehaviour
             transform.localScale = new Vector3(1f, 0.2f, 1f);
             if (!waterParticles.isPlaying)
                 waterParticles.Play();
+            int randomIndex = Random.Range(0, wetSound.Count);
+            AudioClip randomSoundEffect = wetSound[randomIndex];
+            AudioSource.PlayClipAtPoint(randomSoundEffect, transform.position);
         }
         else
         {
@@ -361,6 +379,14 @@ public class PlayerController : MonoBehaviour
         }
 
         animator.SetFloat("Speed", Mathf.Abs(velocity.x));
+
+        footstepCounter -= Mathf.Abs(velocity.x) * Time.fixedDeltaTime;
+        if (footstepCounter < 0 && characterController.isGrounded)
+        {
+            if (isWater) AudioSource.PlayClipAtPoint(waterSound[Random.Range(0, waterSound.Count)], transform.position);
+            else AudioSource.PlayClipAtPoint(stepSound[Random.Range(0, stepSound.Count)], transform.position);
+            footstepCounter = footstepPeriod;
+        }
 
         if (Mathf.Abs(velocity.x) >= 0.75f && characterController.isGrounded)
         {
