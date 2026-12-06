@@ -10,6 +10,7 @@ public class PlayerController : MonoBehaviour
     private Vector2 velocity = Vector2.zero;
     private Vector2 moveInput = Vector2.zero;
     private CharacterController2D characterController;
+    private AttackHandler attackHandler;
     private new SpriteRenderer renderer;
     private Animator animator;
     private bool inAir;
@@ -53,6 +54,7 @@ public class PlayerController : MonoBehaviour
         characterController = GetComponent<CharacterController2D>();
         renderer = GetComponent<SpriteRenderer>();
         animator = GetComponent<Animator>();
+        attackHandler = GetComponent<AttackHandler>();
     }
 
     public void OnMove(InputAction.CallbackContext context)
@@ -162,8 +164,14 @@ public class PlayerController : MonoBehaviour
 
     public void OnAttack(InputAction.CallbackContext context)
     {
-        if (!context.performed || characterController.isGrounded)
+        if (!context.performed)
             return;
+
+        if (characterController.isGrounded)
+        {
+            attackHandler.Attack(!renderer.flipX);
+            return;
+        }
 
         float inputAngle = Mathf.Atan2(moveInput.y, moveInput.x) * Mathf.Rad2Deg;
 
