@@ -23,6 +23,8 @@ public class EnemyHandler : MonoBehaviour
     [SerializeField] private List<AudioClip> deathSoundEffect;
     [SerializeField] private List<AudioClip> damageSoundEffect;
 
+    [SerializeField] private GameObject deathParticle;
+
     private List<RawImage> list = new List<RawImage>();
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -56,6 +58,7 @@ public class EnemyHandler : MonoBehaviour
             if (health <= 0)
             {
                 AudioSource.PlayClipAtPoint(deathSoundEffect[Random.Range(0, deathSoundEffect.Count)], transform.position);
+                Instantiate(deathParticle, transform.position, Quaternion.identity, null);
                 if (respawns)
                 {
                     gameObject.SetActive(false);
@@ -76,6 +79,7 @@ public class EnemyHandler : MonoBehaviour
 
     void Respawn()
     {
+        Instantiate(deathParticle, transform.position, Quaternion.identity, null);
         gameObject.SetActive(true);
         health = maxHealth;
         isDamaged = false;
