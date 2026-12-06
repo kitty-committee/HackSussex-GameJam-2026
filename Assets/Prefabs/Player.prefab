@@ -470,10 +470,10 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 686873ed21d3c0048b9494765afd15d0, type: 3}
   - {fileID: 8300000, guid: d089375596e128544bf35aaa5a4eb489, type: 3}
   - {fileID: 8300000, guid: 5e82c98d66c445740a1918c310470e21, type: 3}
-  wind: 1
-  fire: 1
-  stone: 1
-  water: 1
+  wind: 0
+  fire: 0
+  stone: 0
+  water: 0
   waterSound:
   - {fileID: 8300000, guid: f6fca56bdbcf098419f010b0fad1b1df, type: 3}
   - {fileID: 8300000, guid: b41a6da6b2d82874c95323ec64c4a90f, type: 3}
