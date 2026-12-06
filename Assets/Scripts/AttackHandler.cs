@@ -1,31 +1,31 @@
-using System.Collections;
 using UnityEngine;
 
 public class AttackHandler : MonoBehaviour
 {
-    [SerializeField]
-    private GameObject AttackEffect;
+    [SerializeField] private GameObject AttackEffect;
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        
+    }
 
-    public float attackDuration = 0.5f;
+    // Update is called once per frame
+    void Update()
+    {
+        
+    }
 
-    public void Attack(bool left)
+    public void Attack()
     {
         if (AttackEffect != null)
         {
             GameObject attackEffectInstance = UnityEngine.Object.Instantiate(
                 AttackEffect,
-                transform.position + new Vector3(2f * (left ? -1f : 1f), 0f, 0f),
-                Quaternion.identity * Quaternion.Euler(0, 0, 90f * (left ? -1f : 1f))
-            );
+                transform.position + new Vector3(0.7f, 0, 0),
+                Quaternion.identity * Quaternion.Euler(0, 0, 90),
+                transform);
             attackEffectInstance.transform.localScale = new Vector3(1, 1, 1);
-
-            StartCoroutine(Kill(attackEffectInstance));
         }
     }
-
-    private IEnumerator Kill(GameObject target)
-    {
-        yield return new WaitForSeconds(attackDuration);
-        Destroy(target);
-    }
 }
+
