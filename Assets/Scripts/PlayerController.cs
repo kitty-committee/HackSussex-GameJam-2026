@@ -4,6 +4,8 @@ using UnityEngine.InputSystem;
 
 public class PlayerController : MonoBehaviour
 {
+    public static PlayerController instance { get; private set; }
+
     private Vector2 velocity = Vector2.zero;
     private Vector2 moveInput = Vector2.zero;
     private CharacterController2D characterController;
@@ -34,6 +36,11 @@ public class PlayerController : MonoBehaviour
                 || characterController.collisionState.left
                 || characterController.collisionState.right;
         }
+    }
+
+    private void Awake()
+    {
+        instance = this;
     }
 
     void Start()
