@@ -30,6 +30,9 @@ public class PlayerController : MonoBehaviour
     public float pogoSpeed = 5f;
     public float pogoMaxTime = 5f;
 
+    [HideInInspector]
+    public bool isStone = false;
+
     [SerializeField]
     private List<AudioClip> jumpSound;
 
@@ -249,6 +252,14 @@ public class PlayerController : MonoBehaviour
         }
 
         rushing = false;
+    }
+
+    public void OnStone(InputAction.CallbackContext context)
+    {
+        if (!context.performed)
+            return;
+
+        isStone = !isStone;
     }
 
     void FixedUpdate()
