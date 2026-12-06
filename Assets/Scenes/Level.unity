@@ -24128,7 +24128,7 @@ Tilemap:
     second:
       serializedVersion: 2
       m_TileIndex: 1
-      m_TileSpriteIndex: 12
+      m_TileSpriteIndex: 13
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -39078,7 +39078,7 @@ Tilemap:
     second:
       serializedVersion: 2
       m_TileIndex: 1
-      m_TileSpriteIndex: 4
+      m_TileSpriteIndex: 12
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -39791,8 +39791,8 @@ Tilemap:
     m_Data: {fileID: 5213229242370633579, guid: 2049210bf2cc2fa4c9c3eed2d5b5b18f, type: 3}
   - m_RefCount: 19
     m_Data: {fileID: 1447937575822799323, guid: 2c1622ca7bdc9204d942ad160c209858, type: 3}
-  - m_RefCount: 1
-    m_Data: {fileID: -2525879704508443880, guid: 4c242127df1e4644593e9b02108ff169, type: 3}
+  - m_RefCount: 0
+    m_Data: {fileID: 0}
   - m_RefCount: 25
     m_Data: {fileID: -6692596838956072404, guid: 7f9abaabb15ee954aa79bb61ce875d8c, type: 3}
   - m_RefCount: 0
@@ -39808,9 +39808,9 @@ Tilemap:
   - m_RefCount: 4
     m_Data: {fileID: 2356395382813122412, guid: 7a6b05085c75dfa42a2d3442cc12a2ad, type: 3}
   - m_RefCount: 1
+    m_Data: {fileID: -2525879704508443880, guid: 4c242127df1e4644593e9b02108ff169, type: 3}
+  - m_RefCount: 1
     m_Data: {fileID: -732536244293165879, guid: e68751de295dc65468ec7c44afffb63d, type: 3}
-  - m_RefCount: 0
-    m_Data: {fileID: 0}
   - m_RefCount: 2
     m_Data: {fileID: 7556304384003277373, guid: 6feb12032f631a846a4519b384126372, type: 3}
   - m_RefCount: 2
@@ -39928,10 +39928,65 @@ PrefabInstance:
       value: MovingEnemy
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 8076256267218915905, guid: dd8db7a78ba7c5c42939fa015363ac9d, type: 3}
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2368498257778754497, guid: dd8db7a78ba7c5c42939fa015363ac9d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 291235927}
   m_SourcePrefab: {fileID: 100100000, guid: dd8db7a78ba7c5c42939fa015363ac9d, type: 3}
+--- !u!1 &291235926 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2368498257778754497, guid: dd8db7a78ba7c5c42939fa015363ac9d, type: 3}
+  m_PrefabInstance: {fileID: 291235925}
+  m_PrefabAsset: {fileID: 0}
+--- !u!61 &291235927
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 291235926}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 1, y: 1}
+    newSize: {x: 1, y: 1}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 1, y: 1}
+  m_EdgeRadius: 0
 --- !u!1001 &324534543
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -91306,9 +91361,17 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2350968315714173249, guid: e2b5b7c68985c2e828ae1e3dcb9e4410, type: 3}
+      propertyPath: dashForce
+      value: 25
+      objectReference: {fileID: 0}
     - target: {fileID: 4858875005225928207, guid: e2b5b7c68985c2e828ae1e3dcb9e4410, type: 3}
       propertyPath: m_Name
       value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 5470158894952523749, guid: e2b5b7c68985c2e828ae1e3dcb9e4410, type: 3}
+      propertyPath: slopeLimit
+      value: 60
       objectReference: {fileID: 0}
     - target: {fileID: 5879909262424027812, guid: e2b5b7c68985c2e828ae1e3dcb9e4410, type: 3}
       propertyPath: m_LocalPosition.x
