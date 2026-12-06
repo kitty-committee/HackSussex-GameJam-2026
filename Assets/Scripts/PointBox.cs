@@ -7,6 +7,8 @@ public class PointBox : MonoBehaviour
     public bool enableFire = false;
     public bool enableStone = false;
 
+    public AudioClip pickupAudio;
+
     void OnTriggerEnter2D(Collider2D col)
     {
         if (col.gameObject.CompareTag("Player"))
@@ -20,6 +22,8 @@ public class PointBox : MonoBehaviour
                 con.water = true;
             if (enableStone)
                 con.stone = true;
+
+            AudioSource.PlayClipAtPoint(pickupAudio, transform.position);
 
             Destroy(gameObject);
         }

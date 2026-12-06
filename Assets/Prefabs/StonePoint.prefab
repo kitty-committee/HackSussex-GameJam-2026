@@ -183,3 +183,4 @@ MonoBehaviour:
   enableWind: 0
   enableFire: 0
   enableStone: 1
+  pickupAudio: {fileID: 8300000, guid: 08d79cbda12f2714ebb1043583d4bb69, type: 3}

@@ -74,8 +74,12 @@ public class PlayerController : MonoBehaviour
     [SerializeField]
     private List<AudioClip> waterSound;
 
-    [SerializeField] public Vector3 respawnPoint;
-    [SerializeField] private RawImage Black;
+    [SerializeField]
+    public Vector3 respawnPoint;
+
+    [SerializeField]
+    private RawImage Black;
+
     [SerializeField]
     private List<AudioClip> stepSound;
 
@@ -93,7 +97,9 @@ public class PlayerController : MonoBehaviour
                     || characterController.collisionState.left
                     || characterController.collisionState.right
                     || coyote
-                ) && !isWater && !isStone;
+                )
+                && !isWater
+                && !isStone;
         }
     }
 
@@ -104,7 +110,6 @@ public class PlayerController : MonoBehaviour
 
     void Start()
     {
-
         characterController = GetComponent<CharacterController2D>();
         renderer = GetComponent<SpriteRenderer>();
         animator = GetComponent<Animator>();
@@ -328,7 +333,8 @@ public class PlayerController : MonoBehaviour
 
     public void OnWater(InputAction.CallbackContext context)
     {
-        if (isStone) return;
+        if (isStone)
+            return;
 
         if (!context.performed)
             return;
@@ -395,7 +401,8 @@ public class PlayerController : MonoBehaviour
             StartCoroutine(CoyoteTime());
         }
 
-        if (!isStone) velocity.x += moveInput.x * moveAcceleration * Time.fixedDeltaTime;
+        if (!isStone)
+            velocity.x += moveInput.x * moveAcceleration * Time.fixedDeltaTime;
         velocity.x -= drag * velocity.x * Time.fixedDeltaTime;
 
         if (Mathf.Abs(velocity.x) <= 0.01f)
@@ -464,11 +471,11 @@ public class PlayerController : MonoBehaviour
     }
 
     public IEnumerator respawn()
-    {        
+    {
         float alpha = 1.0f; //1 is opaque, 0 is transparent
         Color currColor = Black.color;
         float a = 0f;
-        while (a <= 1f) 
+        while (a <= 1f)
         {
             currColor.a = alpha;
             Black.color = currColor;
