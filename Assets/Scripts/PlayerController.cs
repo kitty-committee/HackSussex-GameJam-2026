@@ -53,6 +53,12 @@ public class PlayerController : MonoBehaviour
     [SerializeField]
     private List<AudioClip> landSound;
 
+    [SerializeField]
+    private List<AudioClip> wetSound;
+
+    [SerializeField]
+    private List<AudioClip> stoneSound;
+
     [Header("Element abilities")]
     public bool wind = false;
     public bool fire = false;
@@ -274,6 +280,9 @@ public class PlayerController : MonoBehaviour
             return;
 
         isStone = !isStone;
+        int randomIndex = Random.Range(0, stoneSound.Count);
+        AudioClip randomSoundEffect = stoneSound[randomIndex];
+        AudioSource.PlayClipAtPoint(randomSoundEffect, transform.position);
     }
 
     public void OnWater(InputAction.CallbackContext context)
@@ -294,6 +303,9 @@ public class PlayerController : MonoBehaviour
             transform.localScale = new Vector3(1f, 0.2f, 1f);
             if (!waterParticles.isPlaying)
                 waterParticles.Play();
+            int randomIndex = Random.Range(0, wetSound.Count);
+            AudioClip randomSoundEffect = wetSound[randomIndex];
+            AudioSource.PlayClipAtPoint(randomSoundEffect, transform.position);
         }
         else
         {
