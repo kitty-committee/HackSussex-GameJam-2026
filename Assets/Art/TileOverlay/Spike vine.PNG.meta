@@ -51,7 +51,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 512
+  spritePixelsToUnits: 64
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -129,17 +129,24 @@ TextureImporter:
       name: Spike vine_0
       rect:
         serializedVersion: 2
-        x: 21
+        x: 0
         y: 0
-        width: 440
-        height: 512
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
-      physicsShape: []
-      tessellationDetail: -1
+      physicsShape:
+      - - {x: 25, y: -7}
+        - {x: 24, y: 22}
+        - {x: 23, y: 32}
+        - {x: -29, y: 32}
+        - {x: -29, y: -31}
+        - {x: -27, y: -32}
+        - {x: 25, y: -32}
+      tessellationDetail: 0
       bones: []
       spriteID: 05278cf28cd2e4620800000000000000
       internalID: 2760193959443067472
@@ -151,7 +158,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 26805c52d0bb88547a2d361fa1a3efd6
     internalID: 0
     vertices: []
     indices: 
