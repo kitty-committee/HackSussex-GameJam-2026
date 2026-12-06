@@ -4917,3 +4917,7 @@ MonoBehaviour:
   flameCollider: {fileID: 0}
   FUCKYOU: {fileID: 7960438052784647202}
   radius: 1.85
+  flameaudio:
+  - {fileID: 8300000, guid: 686873ed21d3c0048b9494765afd15d0, type: 3}
+  - {fileID: 8300000, guid: d089375596e128544bf35aaa5a4eb489, type: 3}
+  - {fileID: 8300000, guid: 5e82c98d66c445740a1918c310470e21, type: 3}

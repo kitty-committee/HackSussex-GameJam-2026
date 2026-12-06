@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class FlameAttack : MonoBehaviour
@@ -14,6 +15,9 @@ public class FlameAttack : MonoBehaviour
 
     [SerializeField]
     private float radius;
+
+    [SerializeField]
+    private List<AudioClip> flameaudio;
 
     private void OnDrawGizmos()
     {
@@ -33,6 +37,9 @@ public class FlameAttack : MonoBehaviour
                 EnemyHandler handler = hitColliders[i].transform.parent.GetComponent<EnemyHandler>();
                 if (handler != null && handler.isDamaged == false)
                 {
+                    int randomIndex = Random.Range(0, flameaudio.Count);
+                    AudioClip randomSoundEffect = flameaudio[randomIndex];
+                    AudioSource.PlayClipAtPoint(randomSoundEffect, transform.position);
                     StartCoroutine(handler.TakeDamage(damage));
                 }
             }
