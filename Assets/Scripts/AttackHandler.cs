@@ -8,14 +8,14 @@ public class AttackHandler : MonoBehaviour
 
     public float attackDuration = 0.5f;
 
-    public void Attack(bool left)
+    public void Attack(Quaternion rotation, Vector3 offset)
     {
         if (AttackEffect != null)
         {
             GameObject attackEffectInstance = UnityEngine.Object.Instantiate(
                 AttackEffect,
-                transform.position + new Vector3(2f * (left ? -1f : 1f), 0f, 0f),
-                Quaternion.identity * Quaternion.Euler(0, 0, 90f * (left ? -1f : 1f))
+                transform.position + offset,
+                Quaternion.identity * rotation
             );
             attackEffectInstance.transform.localScale = new Vector3(1, 1, 1);
 
