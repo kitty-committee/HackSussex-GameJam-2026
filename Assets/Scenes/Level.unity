@@ -127,6 +127,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2404599954446051298, guid: 580b666bdaf3a56489dea6d9a3009ed3, type: 3}
+      propertyPath: Point1
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 2404599954446051298, guid: 580b666bdaf3a56489dea6d9a3009ed3, type: 3}
+      propertyPath: Point2
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 3065096310179827675, guid: 580b666bdaf3a56489dea6d9a3009ed3, type: 3}
       propertyPath: m_Name
       value: Chunk 2
@@ -466,5 +474,5 @@ SceneRoots:
   - {fileID: 4700343801293793971}
   - {fileID: 1443270448}
   - {fileID: 1418011408}
-  - {fileID: 982634494}
   - {fileID: 2080083883}
+  - {fileID: 982634494}
