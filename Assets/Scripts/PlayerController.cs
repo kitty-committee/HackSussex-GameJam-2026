@@ -59,6 +59,8 @@ public class PlayerController : MonoBehaviour
 
     [SerializeField]
     private List<AudioClip> stoneSound;
+    [SerializeField]
+    private List<AudioClip> fireAudio;
 
     [Header("Element abilities")]
     public bool wind = false;
@@ -222,6 +224,9 @@ public class PlayerController : MonoBehaviour
             Quaternion rotation = Quaternion.Euler(
                 new Vector3(0f, 0f, 90f * (leftFlipped ? -1f : 1f))
             );
+            int randomIndex = Random.Range(0, fireAudio.Count);
+            AudioClip randomSoundEffect = fireAudio[randomIndex];
+            AudioSource.PlayClipAtPoint(randomSoundEffect, transform.position);
             attackHandler.Attack(rotation, offset);
             return;
         }
