@@ -60,6 +60,9 @@ public class PlayerController : MonoBehaviour
     [SerializeField]
     private List<AudioClip> stoneSound;
 
+    [SerializeField]
+    private List<AudioClip> fireAudio;
+
     [Header("Element abilities")]
     public bool wind = false;
     public bool fire = false;
@@ -74,6 +77,9 @@ public class PlayerController : MonoBehaviour
 
     [SerializeField]
     private float footstepPeriod;
+
+    [SerializeField]
+    public Vector3 respawnPoint;
     private float footstepCounter;
 
     public bool canJump
@@ -227,6 +233,9 @@ public class PlayerController : MonoBehaviour
             Quaternion rotation = Quaternion.Euler(
                 new Vector3(0f, 0f, 90f * (leftFlipped ? -1f : 1f))
             );
+            int randomIndex = Random.Range(0, fireAudio.Count);
+            AudioClip randomSoundEffect = fireAudio[randomIndex];
+            AudioSource.PlayClipAtPoint(randomSoundEffect, transform.position);
             attackHandler.Attack(rotation, offset);
             return;
         }
@@ -342,6 +351,9 @@ public class PlayerController : MonoBehaviour
             transform.localScale = Vector3.one * 1.43f;
             if (waterParticles.isPlaying)
                 waterParticles.Stop();
+            int randomIndex = Random.Range(0, wetSound.Count);
+            AudioClip randomSoundEffect = wetSound[randomIndex];
+            AudioSource.PlayClipAtPoint(randomSoundEffect, transform.position);
         }
     }
 
@@ -442,6 +454,12 @@ public class PlayerController : MonoBehaviour
             inAir = true;
 
         animator.SetBool("Falling", velocity.y < 0 && !characterController.isGrounded);
+    }
+
+    public IEnumerator respawn()
+    {
+        this.gameObject.transform.position = respawnPoint;
+        yield return null;
     }
 
     void Update()

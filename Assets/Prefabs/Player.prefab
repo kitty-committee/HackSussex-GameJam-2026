@@ -353,6 +353,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   runningParticles: {fileID: 6848170735649805664}
   waterParticles: {fileID: 9171486954621661016}
+  dashParticles: {fileID: 0}
   moveSpeed: 12.2
   moveAcceleration: 200
   drag: 10
@@ -390,6 +391,10 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 07a3849371d7cf74dbf1f04b41bc7de2, type: 3}
   - {fileID: 8300000, guid: 823f0c91dc6560647b76403d9566bc08, type: 3}
   - {fileID: 8300000, guid: ed0ed084c7962aa429196f832f9068e8, type: 3}
+  fireAudio:
+  - {fileID: 8300000, guid: 686873ed21d3c0048b9494765afd15d0, type: 3}
+  - {fileID: 8300000, guid: d089375596e128544bf35aaa5a4eb489, type: 3}
+  - {fileID: 8300000, guid: 5e82c98d66c445740a1918c310470e21, type: 3}
   wind: 1
   fire: 1
   stone: 1
