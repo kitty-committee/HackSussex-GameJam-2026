@@ -281,9 +281,49 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 2350968315714173249, guid: e2b5b7c68985c2e828ae1e3dcb9e4410, type: 3}
+      propertyPath: footstepPeriod
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 2350968315714173249, guid: e2b5b7c68985c2e828ae1e3dcb9e4410, type: 3}
       propertyPath: waterParticles
       value: 
       objectReference: {fileID: 458252064}
+    - target: {fileID: 2350968315714173249, guid: e2b5b7c68985c2e828ae1e3dcb9e4410, type: 3}
+      propertyPath: stepSound.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2350968315714173249, guid: e2b5b7c68985c2e828ae1e3dcb9e4410, type: 3}
+      propertyPath: waterSound.Array.size
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 2350968315714173249, guid: e2b5b7c68985c2e828ae1e3dcb9e4410, type: 3}
+      propertyPath: 'stepSound.Array.data[0]'
+      value: 
+      objectReference: {fileID: 8300000, guid: 2d7930ab3dbd8a1459a47e9780233ad4, type: 3}
+    - target: {fileID: 2350968315714173249, guid: e2b5b7c68985c2e828ae1e3dcb9e4410, type: 3}
+      propertyPath: 'stepSound.Array.data[1]'
+      value: 
+      objectReference: {fileID: 8300000, guid: d0530c35832e39644b7d7c094a16d403, type: 3}
+    - target: {fileID: 2350968315714173249, guid: e2b5b7c68985c2e828ae1e3dcb9e4410, type: 3}
+      propertyPath: 'stepSound.Array.data[2]'
+      value: 
+      objectReference: {fileID: 8300000, guid: d241baa5d7f8c69429dcf9ac7cc3e969, type: 3}
+    - target: {fileID: 2350968315714173249, guid: e2b5b7c68985c2e828ae1e3dcb9e4410, type: 3}
+      propertyPath: 'waterSound.Array.data[0]'
+      value: 
+      objectReference: {fileID: 8300000, guid: f6fca56bdbcf098419f010b0fad1b1df, type: 3}
+    - target: {fileID: 2350968315714173249, guid: e2b5b7c68985c2e828ae1e3dcb9e4410, type: 3}
+      propertyPath: 'waterSound.Array.data[1]'
+      value: 
+      objectReference: {fileID: 8300000, guid: b41a6da6b2d82874c95323ec64c4a90f, type: 3}
+    - target: {fileID: 2350968315714173249, guid: e2b5b7c68985c2e828ae1e3dcb9e4410, type: 3}
+      propertyPath: 'waterSound.Array.data[2]'
+      value: 
+      objectReference: {fileID: 8300000, guid: d67e00ee3e143b04890beb2b17ac4a6f, type: 3}
+    - target: {fileID: 2350968315714173249, guid: e2b5b7c68985c2e828ae1e3dcb9e4410, type: 3}
+      propertyPath: 'waterSound.Array.data[3]'
+      value: 
+      objectReference: {fileID: 8300000, guid: 1f9963855bc31824a855cd6f66e4b012, type: 3}
     - target: {fileID: 4239705045480634670, guid: e2b5b7c68985c2e828ae1e3dcb9e4410, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 

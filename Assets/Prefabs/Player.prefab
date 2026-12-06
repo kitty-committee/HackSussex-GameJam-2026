@@ -382,10 +382,27 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 78ec123e169ea854582f753dcd82d02e, type: 3}
   - {fileID: 8300000, guid: 9571478e274fdf14f8124b3c39e3c984, type: 3}
   - {fileID: 8300000, guid: 04c26fbb66875644e9d3108a83d95376, type: 3}
+  wetSound:
+  - {fileID: 8300000, guid: fb982b73414fc7f48a5748ff68c51f0c, type: 3}
+  - {fileID: 8300000, guid: f17f4fb4f56564b4e94b217b35fe8a67, type: 3}
+  - {fileID: 8300000, guid: 008ae0ed928933b468b96b7fc71f8a30, type: 3}
+  stoneSound:
+  - {fileID: 8300000, guid: 07a3849371d7cf74dbf1f04b41bc7de2, type: 3}
+  - {fileID: 8300000, guid: 823f0c91dc6560647b76403d9566bc08, type: 3}
+  - {fileID: 8300000, guid: ed0ed084c7962aa429196f832f9068e8, type: 3}
   wind: 1
   fire: 1
   stone: 1
   water: 1
+  waterSound:
+  - {fileID: 8300000, guid: f6fca56bdbcf098419f010b0fad1b1df, type: 3}
+  - {fileID: 8300000, guid: b41a6da6b2d82874c95323ec64c4a90f, type: 3}
+  - {fileID: 8300000, guid: d67e00ee3e143b04890beb2b17ac4a6f, type: 3}
+  - {fileID: 8300000, guid: 1f9963855bc31824a855cd6f66e4b012, type: 3}
+  stepSound:
+  - {fileID: 8300000, guid: 2d7930ab3dbd8a1459a47e9780233ad4, type: 3}
+  - {fileID: 8300000, guid: d0530c35832e39644b7d7c094a16d403, type: 3}
+  footstepPeriod: 4
 --- !u!114 &5470158894952523749
 MonoBehaviour:
   m_ObjectHideFlags: 0
