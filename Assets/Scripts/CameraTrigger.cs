@@ -24,13 +24,13 @@ public class CameraTrigger : MonoBehaviour
     [SerializeField]
     private bool trackPlayer = false;
     // Camera Controller
-    [SerializeField]
     private CameraController cameraController;
     private new Collider2D collider;
 
     private void OnValidate()
     {
         collider = GetComponent<Collider2D>();
+        cameraController = Camera.main.GetComponent<CameraController>();
     }
 
     private void OnDrawGizmos()
