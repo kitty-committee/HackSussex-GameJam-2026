@@ -158,7 +158,25 @@ public class PlayerController : MonoBehaviour
     private IEnumerator DoDash()
     {
         dashing = true;
-        yield return new WaitForSeconds(0.5f);
+        float timeElapsed = 0f;
+        while (timeElapsed < 0.5f)
+        {
+            if (
+                characterController.collisionState.above || characterController.collisionState.below
+            )
+            {
+                velocity.y = 0f;
+            }
+
+            if (characterController.collisionState.left || characterController.collisionState.right)
+            {
+                velocity.x = 0f;
+            }
+
+            yield return new WaitForFixedUpdate();
+            timeElapsed += Time.fixedDeltaTime;
+        }
+
         dashing = false;
 
         while (!characterController.isGrounded)
