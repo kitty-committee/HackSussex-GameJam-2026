@@ -6098,6 +6098,7 @@ Transform:
   - {fileID: 8396847702422681202}
   - {fileID: 3093578686307147404}
   - {fileID: 2511491231982147025}
+  - {fileID: 3558302248439033442}
   - {fileID: 5865574975685800321}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -26054,6 +26055,73 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 8916866038342135246, guid: 8802c591d82a2cb469f577b18ccd74c3, type: 3}
   m_PrefabInstance: {fileID: 913656729100056794}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &959757393613659644
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 6316558273312149578}
+    m_Modifications:
+    - target: {fileID: 4337000841250288542, guid: 8802c591d82a2cb469f577b18ccd74c3, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 65
+      objectReference: {fileID: 0}
+    - target: {fileID: 4337000841250288542, guid: 8802c591d82a2cb469f577b18ccd74c3, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4337000841250288542, guid: 8802c591d82a2cb469f577b18ccd74c3, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4337000841250288542, guid: 8802c591d82a2cb469f577b18ccd74c3, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4337000841250288542, guid: 8802c591d82a2cb469f577b18ccd74c3, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4337000841250288542, guid: 8802c591d82a2cb469f577b18ccd74c3, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4337000841250288542, guid: 8802c591d82a2cb469f577b18ccd74c3, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4337000841250288542, guid: 8802c591d82a2cb469f577b18ccd74c3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4337000841250288542, guid: 8802c591d82a2cb469f577b18ccd74c3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4337000841250288542, guid: 8802c591d82a2cb469f577b18ccd74c3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8916866038342135246, guid: 8802c591d82a2cb469f577b18ccd74c3, type: 3}
+      propertyPath: m_Name
+      value: Camera Target
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 8802c591d82a2cb469f577b18ccd74c3, type: 3}
+--- !u!4 &3558302248439033442 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4337000841250288542, guid: 8802c591d82a2cb469f577b18ccd74c3, type: 3}
+  m_PrefabInstance: {fileID: 959757393613659644}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &8569976431445356594 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8916866038342135246, guid: 8802c591d82a2cb469f577b18ccd74c3, type: 3}
+  m_PrefabInstance: {fileID: 959757393613659644}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &2227738863437538895
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -26400,6 +26468,10 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2709399979937286288, guid: d4b20490b30d2f846ba97497082963fd, type: 3}
+      propertyPath: newLocation
+      value: 
+      objectReference: {fileID: 8569976431445356594}
+    - target: {fileID: 2709399979937286288, guid: d4b20490b30d2f846ba97497082963fd, type: 3}
       propertyPath: trackPlayer
       value: 0
       objectReference: {fileID: 0}
@@ -26611,6 +26683,10 @@ PrefabInstance:
       propertyPath: minY
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6833140715379569739, guid: f61ca49dfb69f6d4ba4e6d2d16c0edee, type: 3}
+      propertyPath: newLocation
+      value: 
+      objectReference: {fileID: 8569976431445356594}
     - target: {fileID: 6833140715379569739, guid: f61ca49dfb69f6d4ba4e6d2d16c0edee, type: 3}
       propertyPath: trackPlayer
       value: 0
