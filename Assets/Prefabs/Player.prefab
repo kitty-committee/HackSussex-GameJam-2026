@@ -89,6 +89,8 @@ GameObject:
   - component: {fileID: 5470158894952523749}
   - component: {fileID: 4908083070194939711}
   - component: {fileID: 3965106872930356597}
+  - component: {fileID: 5195205095687193906}
+  - component: {fileID: 348985012262787084}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -159,8 +161,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: -1932617707
+  m_SortingLayer: 1
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: -4622782506768507909, guid: 433d3b7fc52e9f54aa1394994916b573, type: 3}
@@ -426,7 +428,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   runningParticles: {fileID: 6848170735649805664}
   waterParticles: {fileID: 9171486954621661016}
-  dashParticles: {fileID: 0}
+  dashParticles: {fileID: 8306524485970762155, guid: 70f1dda4074c9993ba3a301cebac5d03, type: 3}
   moveSpeed: 12.2
   moveAcceleration: 200
   drag: 10
@@ -477,12 +479,12 @@ MonoBehaviour:
   - {fileID: 8300000, guid: b41a6da6b2d82874c95323ec64c4a90f, type: 3}
   - {fileID: 8300000, guid: d67e00ee3e143b04890beb2b17ac4a6f, type: 3}
   - {fileID: 8300000, guid: 1f9963855bc31824a855cd6f66e4b012, type: 3}
+  respawnPoint: {x: 0, y: 0, z: 0}
+  Black: {fileID: 4214716870922059061}
   stepSound:
   - {fileID: 8300000, guid: 2d7930ab3dbd8a1459a47e9780233ad4, type: 3}
   - {fileID: 8300000, guid: d0530c35832e39644b7d7c094a16d403, type: 3}
   footstepPeriod: 4
-  respawnPoint: {x: 0, y: 0, z: 0}
-  Black: {fileID: 4214716870922059061}
 --- !u!114 &5470158894952523749
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -579,6 +581,111 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AttackHandler
   AttackEffect: {fileID: 8854583335783708712, guid: def3ed223aed7113389d663a351f65aa, type: 3}
   attackDuration: 0.5
+--- !u!114 &5195205095687193906
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4858875005225928207}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 073797afb82c5a1438f328866b10b3f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.2D.Runtime::UnityEngine.Rendering.Universal.Light2D
+  m_ComponentVersion: 3
+  m_LightType: 3
+  m_BlendStyleIndex: 0
+  m_FalloffIntensity: 0.5
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Intensity: 0.32
+  m_LightVolumeIntensity: 1
+  m_LightVolumeEnabled: 0
+  m_ApplyToSortingLayers: 000000001598ce8c
+  m_LightCookieSprite: {fileID: 0}
+  m_DeprecatedPointLightCookieSprite: {fileID: 0}
+  m_LightOrder: 0
+  m_AlphaBlendOnOverlap: 0
+  m_OverlapOperation: 0
+  m_NormalMapDistance: 3
+  m_NormalMapQuality: 2
+  m_UseNormalMap: 0
+  m_ShadowsEnabled: 0
+  m_ShadowIntensity: 0.75
+  m_ShadowSoftness: 0.3
+  m_ShadowSoftnessFalloffIntensity: 0.5
+  m_ShadowVolumeIntensityEnabled: 0
+  m_ShadowVolumeIntensity: 0.75
+  m_LocalBounds:
+    m_Center: {x: 0, y: -0.00000011920929, z: 0}
+    m_Extent: {x: 0.9985302, y: 0.99853027, z: 0}
+  m_PointLightInnerAngle: 360
+  m_PointLightOuterAngle: 360
+  m_PointLightInnerRadius: 0
+  m_PointLightOuterRadius: 5.37
+  m_ShapeLightParametricSides: 5
+  m_ShapeLightParametricAngleOffset: 0
+  m_ShapeLightParametricRadius: 1
+  m_ShapeLightFalloffSize: 0.5
+  m_ShapeLightFalloffOffset: {x: 0, y: 0}
+  m_ShapePath:
+  - {x: -0.5, y: -0.5, z: 0}
+  - {x: 0.5, y: -0.5, z: 0}
+  - {x: 0.5, y: 0.5, z: 0}
+  - {x: -0.5, y: 0.5, z: 0}
+--- !u!114 &348985012262787084
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4858875005225928207}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7db70e0ea77f5ac47a8f4565a9406397, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.2D.Runtime::UnityEngine.Rendering.Universal.ShadowCaster2D
+  m_ShadowGroup: 0
+  m_Priority: 0
+  m_ComponentVersion: 5
+  m_HasRenderer: 1
+  m_UseRendererSilhouette: 1
+  m_CastsShadows: 1
+  m_SelfShadows: 0
+  m_AlphaCutoff: 0.1
+  m_ApplyToSortingLayers: 000000001598ce8c
+  m_ShapePath:
+  - {x: -0.63574123, y: -0.5332031, z: 0}
+  - {x: -0.31631413, y: 0.6563556, z: -0.0000000025321554}
+  - {x: 0.29707253, y: 0.6602043, z: -0.0000000025321554}
+  - {x: 0.42022523, y: -0.7602658, z: -0.0000000025321554}
+  m_ShapePathHash: 1241064688
+  m_InstanceId: 0
+  m_ShadowShape2DComponent: {fileID: 7714975720328541188}
+  m_ShadowShape2DProvider:
+    rid: 7428633849164464353
+  m_ShadowCastingSource: 2
+  m_ShadowMesh:
+    m_Mesh: {fileID: 0}
+    m_LocalBounds:
+      m_Center: {x: 0.0152282715, y: 0.03263092, z: 0}
+      m_Extent: {x: 0.32998657, y: 0.73200226, z: 0}
+    m_EdgeProcessing: 1
+    m_TrimEdge: 0.07
+    m_FlipX: 0
+    m_FlipY: 0
+    m_InitialTrim: 0
+  m_CastingOption: 1
+  m_PreviousTrimEdge: 0.07
+  m_PreviousEdgeProcessing: 1
+  m_PreviousShadowCastingSource: 2
+  m_PreviousShadowShape2DSource: {fileID: 7714975720328541188}
+  references:
+    version: 2
+    RefIds:
+    - rid: 7428633849164464353
+      type: {class: ShadowShape2DProvider_Collider2D, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.2D.Runtime}
+      data: 
 --- !u!1 &6292543822895416736
 GameObject:
   m_ObjectHideFlags: 0
