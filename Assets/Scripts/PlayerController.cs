@@ -8,6 +8,7 @@ public class PlayerController : MonoBehaviour
     public static PlayerController instance { get; private set; }
 
     public ParticleSystem runningParticles;
+    public ParticleSystem waterParticles;
 
     private Vector2 velocity = Vector2.zero;
     private Vector2 moveInput = Vector2.zero;
@@ -40,6 +41,9 @@ public class PlayerController : MonoBehaviour
     [HideInInspector]
     public bool isStone = false;
 
+    [HideInInspector]
+    public bool isWater = false;
+
     [SerializeField]
     private List<AudioClip> jumpSound;
 
@@ -48,6 +52,12 @@ public class PlayerController : MonoBehaviour
 
     [SerializeField]
     private List<AudioClip> landSound;
+
+    [Header("Element abilities")]
+    public bool wind = false;
+    public bool fire = false;
+    public bool stone = false;
+    public bool water = false;
 
     public bool canJump
     {
@@ -145,6 +155,9 @@ public class PlayerController : MonoBehaviour
         if (!context.performed)
             return;
 
+        if (!wind)
+            return;
+
         if (dashing)
             return;
 
@@ -165,6 +178,9 @@ public class PlayerController : MonoBehaviour
     public void OnAttack(InputAction.CallbackContext context)
     {
         if (!context.performed)
+            return;
+
+        if (!fire)
             return;
 
         if (characterController.isGrounded)
@@ -252,7 +268,37 @@ public class PlayerController : MonoBehaviour
         if (!context.performed)
             return;
 
+        if (!stone)
+            return;
+
         isStone = !isStone;
+    }
+
+    public void OnWater(InputAction.CallbackContext context)
+    {
+        if (!context.performed)
+            return;
+
+        if (!water)
+            return;
+
+        if (!isWater && waterParticles.isPlaying)
+            return;
+
+        isWater = !isWater;
+
+        if (isWater)
+        {
+            transform.localScale = new Vector3(1.43f, 0.2f, 1.43f);
+            if (!waterParticles.isPlaying)
+                waterParticles.Play();
+        }
+        else
+        {
+            transform.localScale = Vector3.one * 1.43f;
+            if (waterParticles.isPlaying)
+                waterParticles.Stop();
+        }
     }
 
     private IEnumerator CoyoteTime()
