@@ -131,6 +131,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Chunk 2
       objectReference: {fileID: 0}
+    - target: {fileID: 5313218109773615087, guid: 580b666bdaf3a56489dea6d9a3009ed3, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 2023556125}
     - target: {fileID: 6316558273312149578, guid: 580b666bdaf3a56489dea6d9a3009ed3, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -171,11 +175,24 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6412543857920396107, guid: 580b666bdaf3a56489dea6d9a3009ed3, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 2023556125}
+    - target: {fileID: 8425694625620561030, guid: 580b666bdaf3a56489dea6d9a3009ed3, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 2023556125}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 580b666bdaf3a56489dea6d9a3009ed3, type: 3}
+--- !u!1 &1086215128 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1406280031546416366, guid: 580b666bdaf3a56489dea6d9a3009ed3, type: 3}
+  m_PrefabInstance: {fileID: 982634494}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1157960158 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2270272279325706894, guid: 0c04661e6b3f3444a857f2824fcdf8c6, type: 3}
@@ -233,6 +250,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7981291063454663592, guid: 7e253ca4bcf132948ae57a4949051ded, type: 3}
+      propertyPath: newLocation
+      value: 
+      objectReference: {fileID: 1086215128}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -303,6 +324,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e2b5b7c68985c2e828ae1e3dcb9e4410, type: 3}
+--- !u!1 &2023556125 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4858875005225928207, guid: e2b5b7c68985c2e828ae1e3dcb9e4410, type: 3}
+  m_PrefabInstance: {fileID: 1443270448}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &4700343801293793971
 PrefabInstance:
   m_ObjectHideFlags: 0
