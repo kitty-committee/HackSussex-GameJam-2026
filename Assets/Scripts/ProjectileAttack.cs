@@ -36,6 +36,10 @@ public class ProjectileAttack : MonoBehaviour
             Destroy(other.gameObject);
             Destroy(this.gameObject);
         }
+        else 
+        {
+            Destroy(this.gameObject);
+        }
     }
 
 }
