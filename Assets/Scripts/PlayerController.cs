@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -27,6 +28,10 @@ public class PlayerController : MonoBehaviour
     public float pogoAngleTolerance = 30f;
     public float pogoSpeed = 5f;
     public float pogoMaxTime = 5f;
+
+    [SerializeField] private List<AudioClip> jumpSound;
+    [SerializeField] private List<AudioClip> dashSound;
+    [SerializeField] private List<AudioClip> landSound;
 
     public bool canJump
     {
@@ -59,6 +64,7 @@ public class PlayerController : MonoBehaviour
     {
         if (context.performed)
             StartCoroutine(JumpTimer());
+            
     }
 
     private void DoJump()
@@ -86,6 +92,9 @@ public class PlayerController : MonoBehaviour
         {
             if (canJump)
             {
+                int randomIndex = Random.Range(0, jumpSound.Count);
+                AudioClip randomSoundEffect = jumpSound[randomIndex];
+                AudioSource.PlayClipAtPoint(randomSoundEffect, transform.position);
                 DoJump();
                 break;
             }
@@ -131,6 +140,9 @@ public class PlayerController : MonoBehaviour
         }
 
         velocity += dashForce * moveInput;
+        int randomIndex = Random.Range(0, dashSound.Count);
+        AudioClip randomSoundEffect = dashSound[randomIndex];
+        AudioSource.PlayClipAtPoint(randomSoundEffect, transform.position);
         StartCoroutine(DoDash());
     }
 

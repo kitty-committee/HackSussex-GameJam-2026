@@ -20,6 +20,9 @@ public class EnemyHandler : MonoBehaviour
     [SerializeField] private float startingPosition;
     [SerializeField] private bool isHealthBarVisible = true;
 
+    [SerializeField] private List<AudioClip> deathSoundEffect;
+    [SerializeField] private List<AudioClip> damageSoundEffect;
+
     private List<RawImage> list = new List<RawImage>();
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -50,6 +53,9 @@ public class EnemyHandler : MonoBehaviour
         {
             isDead = true;
             enemySprite.SetActive(false);
+            int randomIndex = Random.Range(0, deathSoundEffect.Count);
+            AudioClip randomSoundEffect = deathSoundEffect[randomIndex];
+            AudioSource.PlayClipAtPoint(randomSoundEffect, transform.position);
             Destroy(this.gameObject);
         }
     }
@@ -60,6 +66,9 @@ public class EnemyHandler : MonoBehaviour
         {
             isDamaged = true;
             health -= damage;
+            int randomIndex = Random.Range(0, damageSoundEffect.Count);
+            AudioClip randomSoundEffect = damageSoundEffect[randomIndex];
+            AudioSource.PlayClipAtPoint(randomSoundEffect, transform.position);
             enemySprite.GetComponent<SpriteRenderer>().color = Color.red;
             UpdateHealthBar();
             yield return new WaitForSeconds(0.2f);

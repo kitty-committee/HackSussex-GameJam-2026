@@ -48,6 +48,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ScreenShake
   breakEffect: {fileID: 1058780539573096215}
   main: {fileID: 7741882481815224512}
+  breakSoundEffect:
+  - {fileID: 8300000, guid: 8e3911c7ca4cfa046b7adfbdf5126cee, type: 3}
+  - {fileID: 8300000, guid: d95f66abbb6f1704e8d4d997adec650f, type: 3}
 --- !u!1 &931075003860862892
 GameObject:
   m_ObjectHideFlags: 0
@@ -4990,3 +4993,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Breakable
   breakEffect: {fileID: 1058780539573096215}
   main: {fileID: 529061952457138799}
+  breakSoundEffect: []
