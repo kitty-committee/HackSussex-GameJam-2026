@@ -10,6 +10,7 @@ public class PlayerController : MonoBehaviour
     private Vector2 velocity = Vector2.zero;
     private Vector2 moveInput = Vector2.zero;
     private CharacterController2D characterController;
+    private AttackHandler attackHandler;
     private new SpriteRenderer renderer;
     private Animator animator;
     private bool inAir;
@@ -29,9 +30,17 @@ public class PlayerController : MonoBehaviour
     public float pogoSpeed = 5f;
     public float pogoMaxTime = 5f;
 
-    [SerializeField] private List<AudioClip> jumpSound;
-    [SerializeField] private List<AudioClip> dashSound;
-    [SerializeField] private List<AudioClip> landSound;
+    [HideInInspector]
+    public bool isStone = false;
+
+    [SerializeField]
+    private List<AudioClip> jumpSound;
+
+    [SerializeField]
+    private List<AudioClip> dashSound;
+
+    [SerializeField]
+    private List<AudioClip> landSound;
 
     public bool canJump
     {
@@ -53,6 +62,7 @@ public class PlayerController : MonoBehaviour
         characterController = GetComponent<CharacterController2D>();
         renderer = GetComponent<SpriteRenderer>();
         animator = GetComponent<Animator>();
+        attackHandler = GetComponent<AttackHandler>();
     }
 
     public void OnMove(InputAction.CallbackContext context)
@@ -64,7 +74,6 @@ public class PlayerController : MonoBehaviour
     {
         if (context.performed)
             StartCoroutine(JumpTimer());
-            
     }
 
     private void DoJump()
@@ -162,8 +171,19 @@ public class PlayerController : MonoBehaviour
 
     public void OnAttack(InputAction.CallbackContext context)
     {
-        if (!context.performed || characterController.isGrounded)
+        if (!context.performed)
             return;
+
+        if (characterController.isGrounded)
+        {
+            bool leftFlipped = !renderer.flipX;
+            Vector3 offset = new Vector3(2f * (leftFlipped ? -1f : 1f), 0f, 0f);
+            Quaternion rotation = Quaternion.Euler(
+                new Vector3(0f, 0f, 90f * (leftFlipped ? -1f : 1f))
+            );
+            attackHandler.Attack(rotation, offset);
+            return;
+        }
 
         float inputAngle = Mathf.Atan2(moveInput.y, moveInput.x) * Mathf.Rad2Deg;
 
@@ -214,7 +234,7 @@ public class PlayerController : MonoBehaviour
             yield return new WaitForFixedUpdate();
 
             timeElapsed += Time.fixedDeltaTime;
-            if (timeElapsed >= pogoMaxTime)
+            if (timeElapsed >= pogoMaxTime || characterController.collisionState.hasCollision())
             {
                 success = false;
                 break;
@@ -222,13 +242,24 @@ public class PlayerController : MonoBehaviour
         }
 
         if (success)
+        {
             SideJump(left);
+            attackHandler.Attack(Quaternion.identity, Vector3.zero);
+        }
         else
         {
             velocity = Vector2.zero;
         }
 
         rushing = false;
+    }
+
+    public void OnStone(InputAction.CallbackContext context)
+    {
+        if (!context.performed)
+            return;
+
+        isStone = !isStone;
     }
 
     void FixedUpdate()
