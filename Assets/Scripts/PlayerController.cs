@@ -71,6 +71,9 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private List<AudioClip> waterSound;
     [SerializeField] private List<AudioClip> stepSound;
     [SerializeField] private float footstepPeriod;
+
+    [SerializeField] public Vector3 respawnPoint;
+
     private float footstepCounter;
 
     public bool canJump
@@ -438,6 +441,15 @@ public class PlayerController : MonoBehaviour
 
         animator.SetBool("Falling", velocity.y < 0 && !characterController.isGrounded);
     }
+
+    public IEnumerator respawn() 
+    {
+
+        this.gameObject.transform.position = respawnPoint;
+        yield return null;
+    
+    }
+
 
     void Update()
     {
