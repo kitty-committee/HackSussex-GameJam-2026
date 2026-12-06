@@ -327,6 +327,11 @@ public class CharacterController2D : MonoBehaviour
         _horizontalDistanceBetweenRays = colliderUseableWidth / (totalVerticalRays - 1);
     }
 
+    public void Update()
+    {
+        recalculateDistanceBetweenRays();
+    }
+
     #endregion
 
 
