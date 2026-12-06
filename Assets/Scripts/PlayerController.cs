@@ -481,7 +481,6 @@ public class PlayerController : MonoBehaviour
             Black.color = currColor;
             a = a + 0.1f;
         }
-        yield return new WaitForSeconds(2f);
         this.gameObject.transform.position = respawnPoint;
         alpha = 0f; //1 is opaque, 0 is transparent
         currColor = Black.color;
@@ -492,6 +491,7 @@ public class PlayerController : MonoBehaviour
             Black.color = currColor;
             a = a - 0.1f;
         }
+        yield return null;
     }
 
     void Update()

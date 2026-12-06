@@ -36,7 +36,7 @@ public class ProjectileAttack : MonoBehaviour
             {
                 
                 Debug.Log("Hit Player: " + other.name);
-                Destroy(other.gameObject);
+                PlayerController.instance.StartCoroutine(PlayerController.instance.respawn());
                 Destroy(this.gameObject);
             }
         }

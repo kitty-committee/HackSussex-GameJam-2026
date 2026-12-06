@@ -28,7 +28,7 @@ public class Breakable : MonoBehaviour
         int randomIndex = Random.Range(0, breakSoundEffect.Count);
         AudioClip randomSoundEffect = breakSoundEffect[randomIndex];
         AudioSource.PlayClipAtPoint(randomSoundEffect, transform.position);
-        Destroy(this);
+        Destroy(gameObject);
     }
     public void OnTriggerEnter2D(Collider2D other)
     {

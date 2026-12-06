@@ -71,6 +71,14 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 1922344936086278028, guid: dd8db7a78ba7c5c42939fa015363ac9d, type: 3}
+      propertyPath: attackRange
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 1922344936086278028, guid: dd8db7a78ba7c5c42939fa015363ac9d, type: 3}
+      propertyPath: attackSpeed
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1922344936086278028, guid: dd8db7a78ba7c5c42939fa015363ac9d, type: 3}
       propertyPath: ableToAttack
       value: 1
       objectReference: {fileID: 0}
