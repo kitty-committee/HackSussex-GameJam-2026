@@ -32,9 +32,13 @@ public class ProjectileAttack : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            Debug.Log("Hit Player: " + other.name);
-            Destroy(other.gameObject);
-            Destroy(this.gameObject);
+            if (other.GetComponent<PlayerController>().isStone == false)
+            {
+                
+                Debug.Log("Hit Player: " + other.name);
+                Destroy(other.gameObject);
+                Destroy(this.gameObject);
+            }
         }
         else if (other.CompareTag("Enemy"))
         {

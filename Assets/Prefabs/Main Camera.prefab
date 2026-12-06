@@ -154,9 +154,9 @@ MonoBehaviour:
   shakeIntensity: 0.3
   shakeTime: 0
   objectToTrack: {fileID: 0}
-  canFollowX: 1
+  canFollowX: 0
   canFollowY: 1
-  minX: 0
+  minX: 2
   maxX: 1000
   minY: -1000
   maxY: 1000
