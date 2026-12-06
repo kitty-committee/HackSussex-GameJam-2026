@@ -18,6 +18,7 @@ public class EnemyHandler : MonoBehaviour
     [SerializeField] private float egmentsWidth;
     [SerializeField] private float paddingWidth;
     [SerializeField] private float startingPosition;
+    [SerializeField] private bool isHealthBarVisible = true;
 
     private List<RawImage> list = new List<RawImage>();
 
@@ -26,6 +27,14 @@ public class EnemyHandler : MonoBehaviour
     {
         enemySprite.SetActive(true);
         color = enemySprite.GetComponent<SpriteRenderer>().color;
+        if (isHealthBarVisible)
+        {
+            healthBarPrefab.SetActive(true);
+        }
+        else
+        {
+            healthBarPrefab.SetActive(false);
+        }
         HealthBarMaxWidth = 5.0f; // Maximum width of the health bar
         egments = maxHealth;
         egmentsWidth = HealthBarMaxWidth / (egments + 1);
@@ -41,7 +50,7 @@ public class EnemyHandler : MonoBehaviour
         {
             isDead = true;
             enemySprite.SetActive(false);
-            this.gameObject.SetActive(false);
+            Destroy(this.gameObject);
         }
     }
     
