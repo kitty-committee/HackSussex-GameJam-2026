@@ -1,7 +1,9 @@
 using System.Collections;
 using System.Collections.Generic;
+using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class PlayerController : MonoBehaviour
 {
@@ -73,6 +75,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float footstepPeriod;
 
     [SerializeField] public Vector3 respawnPoint;
+    [SerializeField] private RawImage Black;
 
     private float footstepCounter;
 
@@ -96,6 +99,7 @@ public class PlayerController : MonoBehaviour
 
     void Start()
     {
+
         characterController = GetComponent<CharacterController2D>();
         renderer = GetComponent<SpriteRenderer>();
         animator = GetComponent<Animator>();
@@ -444,10 +448,28 @@ public class PlayerController : MonoBehaviour
 
     public IEnumerator respawn() 
     {
-
+        
+        float alpha = 1.0f; //1 is opaque, 0 is transparent
+        Color currColor = Black.color;
+        float a = 0f;
+        while (a <= 1f) 
+        {
+            currColor.a = alpha;
+            Black.color = currColor;
+            a = a + 0.1f;
+        }
+        yield return new WaitForSeconds(2f);
         this.gameObject.transform.position = respawnPoint;
-        yield return null;
-    
+        alpha = 0f; //1 is opaque, 0 is transparent
+        currColor = Black.color;
+        a = 1f;
+        while (a >= 0f)
+        {
+            currColor.a = alpha;
+            Black.color = currColor;
+            a = a - 0.1f;
+        }
+
     }
 
 
