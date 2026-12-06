@@ -24,6 +24,7 @@ public class PlayerController : MonoBehaviour
     public float pogoRadius = 5f;
     public float pogoAngleTolerance = 30f;
     public float pogoSpeed = 5f;
+    public float pogoMaxTime = 5f;
 
     public bool canJump
     {
@@ -187,12 +188,26 @@ public class PlayerController : MonoBehaviour
 
         velocity = targetVelocity * pogoSpeed;
 
+        float timeElapsed = 0f;
+        bool success = true;
         while ((targetPosition - transform.position).magnitude >= 1f)
         {
-            yield return null;
+            yield return new WaitForFixedUpdate();
+
+            timeElapsed += Time.fixedDeltaTime;
+            if (timeElapsed >= pogoMaxTime)
+            {
+                success = false;
+                break;
+            }
         }
 
-        SideJump(left);
+        if (success)
+            SideJump(left);
+        else
+        {
+            velocity = Vector2.zero;
+        }
 
         rushing = false;
     }
