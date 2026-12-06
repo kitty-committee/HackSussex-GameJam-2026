@@ -63,10 +63,12 @@ public class PlayerController : MonoBehaviour
     {
         get
         {
-            return characterController.isGrounded
-                || characterController.collisionState.left
-                || characterController.collisionState.right
-                || coyote;
+            return (
+                    characterController.isGrounded
+                    || characterController.collisionState.left
+                    || characterController.collisionState.right
+                    || coyote
+                ) && !isWater;
         }
     }
 
@@ -155,7 +157,7 @@ public class PlayerController : MonoBehaviour
         if (!context.performed)
             return;
 
-        if (!wind)
+        if (!wind || isWater)
             return;
 
         if (dashing)
@@ -180,7 +182,7 @@ public class PlayerController : MonoBehaviour
         if (!context.performed)
             return;
 
-        if (!fire)
+        if (!fire || isWater)
             return;
 
         if (characterController.isGrounded)
@@ -268,7 +270,7 @@ public class PlayerController : MonoBehaviour
         if (!context.performed)
             return;
 
-        if (!stone)
+        if (!stone || isWater)
             return;
 
         isStone = !isStone;
@@ -289,12 +291,13 @@ public class PlayerController : MonoBehaviour
 
         if (isWater)
         {
-            transform.localScale = new Vector3(1.43f, 0.2f, 1.43f);
+            transform.localScale = new Vector3(1f, 0.2f, 1f);
             if (!waterParticles.isPlaying)
                 waterParticles.Play();
         }
         else
         {
+            transform.Translate(Vector3.up * 2f);
             transform.localScale = Vector3.one * 1.43f;
             if (waterParticles.isPlaying)
                 waterParticles.Stop();
