@@ -125,6 +125,7 @@ MonoBehaviour:
   enableWind: 0
   enableFire: 1
   enableStone: 0
+  pickupAudio: {fileID: 8300000, guid: 48a500710cfb4d84b8a68243c03a4b6c, type: 3}
 --- !u!199 &6617338710388189905
 ParticleSystemRenderer:
   serializedVersion: 7
