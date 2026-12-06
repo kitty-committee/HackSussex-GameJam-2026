@@ -30,7 +30,7 @@ public class Breakable : MonoBehaviour
         AudioSource.PlayClipAtPoint(randomSoundEffect, transform.position);
         Destroy(this);
     }
-    public void onCollision2D(Collider2D other)
+    public void OnTriggerEnter2D(Collider2D other)
     {
         if (other.CompareTag("Player"))
         {
