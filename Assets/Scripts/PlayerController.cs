@@ -7,6 +7,8 @@ public class PlayerController : MonoBehaviour
 {
     public static PlayerController instance { get; private set; }
 
+    public ParticleSystem runningParticles;
+
     private Vector2 velocity = Vector2.zero;
     private Vector2 moveInput = Vector2.zero;
     private CharacterController2D characterController;
@@ -299,11 +301,28 @@ public class PlayerController : MonoBehaviour
         characterController.move(velocity * Time.fixedDeltaTime);
 
         if (velocity.x > 0)
+        {
             renderer.flipX = true;
+            runningParticles.transform.rotation = Quaternion.Euler(new Vector3(0f, 0f, -26.802f));
+        }
         else if (velocity.x < 0)
+        {
             renderer.flipX = false;
+            runningParticles.transform.rotation = Quaternion.Euler(new Vector3(0f, 180f, -26.802f));
+        }
 
         animator.SetFloat("Speed", Mathf.Abs(velocity.x));
+
+        if (Mathf.Abs(velocity.x) >= 0.75f && characterController.isGrounded)
+        {
+            if (!runningParticles.isPlaying)
+                runningParticles.Play();
+        }
+        else
+        {
+            if (runningParticles.isPlaying)
+                runningParticles.Stop();
+        }
 
         if (inAir)
         {
