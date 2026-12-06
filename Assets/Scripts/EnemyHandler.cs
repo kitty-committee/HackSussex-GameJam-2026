@@ -8,7 +8,6 @@ public class EnemyHandler : MonoBehaviour
     [SerializeField] private GameObject enemySprite;
     [SerializeField] public float health = 10f;
     [SerializeField] private float maxHealth = 10f;
-    [SerializeField] private bool isDead = false;
     [SerializeField] public bool isDamaged = false;
     [SerializeField] private Color color;
     [SerializeField] private RawImage healthBar;
@@ -19,6 +18,7 @@ public class EnemyHandler : MonoBehaviour
     [SerializeField] private float paddingWidth;
     [SerializeField] private float startingPosition;
     [SerializeField] private bool isHealthBarVisible = true;
+    [SerializeField] private bool respawns = true;
 
     [SerializeField] private List<AudioClip> deathSoundEffect;
     [SerializeField] private List<AudioClip> damageSoundEffect;
@@ -46,36 +46,42 @@ public class EnemyHandler : MonoBehaviour
         UpdateHealthBar();
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        if (health <= 0 && !isDead)
-        {
-            isDead = true;
-            enemySprite.SetActive(false);
-            int randomIndex = Random.Range(0, deathSoundEffect.Count);
-            AudioClip randomSoundEffect = deathSoundEffect[randomIndex];
-            AudioSource.PlayClipAtPoint(randomSoundEffect, transform.position);
-            Destroy(this.gameObject);
-        }
-    }
-    
     public IEnumerator TakeDamage(float damage)
     {
         if (!isDamaged)
         {
             isDamaged = true;
             health -= damage;
-            int randomIndex = Random.Range(0, damageSoundEffect.Count);
-            AudioClip randomSoundEffect = damageSoundEffect[randomIndex];
-            AudioSource.PlayClipAtPoint(randomSoundEffect, transform.position);
-            enemySprite.GetComponent<SpriteRenderer>().color = Color.red;
-            UpdateHealthBar();
-            yield return new WaitForSeconds(0.2f);
-            enemySprite.GetComponent<SpriteRenderer>().color = color;
-            isDamaged = false;
+
+            if (health <= 0)
+            {
+                AudioSource.PlayClipAtPoint(deathSoundEffect[Random.Range(0, deathSoundEffect.Count)], transform.position);
+                if (respawns)
+                {
+                    gameObject.SetActive(false);
+                    PlayerController.instance.RunAfter(3, () => Respawn());
+                }
+                else Destroy(this.gameObject);
+            } else
+            {
+                AudioSource.PlayClipAtPoint(damageSoundEffect[Random.Range(0, damageSoundEffect.Count)], transform.position);
+                enemySprite.GetComponent<SpriteRenderer>().color = Color.red;
+                UpdateHealthBar();
+                yield return new WaitForSeconds(0.2f);
+                enemySprite.GetComponent<SpriteRenderer>().color = color;
+                isDamaged = false;
+            }
         }
     }
+
+    void Respawn()
+    {
+        gameObject.SetActive(true);
+        health = maxHealth;
+        isDamaged = false;
+        UpdateHealthBar();
+    }
+
     public void takeDamage()
     {
         float damage = 1f;

@@ -400,6 +400,7 @@ MonoBehaviour:
   paddingWidth: 0
   startingPosition: 0
   isHealthBarVisible: 1
+  respawns: 1
   deathSoundEffect:
   - {fileID: 8300000, guid: 2771142737c5394469b59bc598051e72, type: 3}
   - {fileID: 8300000, guid: 856da9362435bda42acaafac7e4558e2, type: 3}
