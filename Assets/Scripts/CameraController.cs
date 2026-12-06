@@ -6,7 +6,6 @@ public class CameraController : MonoBehaviour
 
     [SerializeField]
     private GameObject MainCamera;
-    private Vector3 originalPosition;
 
     [SerializeField]
     private float shakeIntensity = 1.0f;
@@ -28,8 +27,6 @@ public class CameraController : MonoBehaviour
 
     // 
     private Vector3 target;
-    //
-    private Vector3 tempPosition;
     // Current Velocity
     private Vector3 velocity = Vector3.zero;
 
