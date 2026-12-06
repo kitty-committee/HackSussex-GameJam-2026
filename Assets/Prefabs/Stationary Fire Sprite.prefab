@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 1922344936086278028}
   - component: {fileID: 556616616145375522}
   - component: {fileID: 2003519785809832445}
+  - component: {fileID: 7116595255449009270}
   m_Layer: 0
   m_Name: funky minor
   m_TagString: Enemy
@@ -204,6 +205,19 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &7116595255449009270
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2368498257778754497}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d7a16b2a86c94743959799fa77fb81f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  speed: 0.5
 --- !u!1 &6581734404869800436
 GameObject:
   m_ObjectHideFlags: 0
@@ -389,7 +403,6 @@ MonoBehaviour:
   enemySprite: {fileID: 2368498257778754497}
   health: 2
   maxHealth: 2
-  isDead: 0
   isDamaged: 0
   color: {r: 0, g: 0, b: 0, a: 0}
   healthBar: {fileID: 512442855321739999, guid: 8e0c3464fecabc2d6ae816b460de669a, type: 3}
@@ -408,3 +421,4 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 80c24d587bba23d4193820a6ddc8d35c, type: 3}
   - {fileID: 8300000, guid: 6447dd1775368c14aacb538c4ca99875, type: 3}
   - {fileID: 8300000, guid: f76044738eba0d34eb8660da85a5f8a3, type: 3}
+  deathParticle: {fileID: 5873050391704996107, guid: 2d52ef4e355d29946b27cd6577e2343e, type: 3}

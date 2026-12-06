@@ -8,6 +8,7 @@ public class PlayerController : MonoBehaviour
     public static PlayerController instance { get; private set; }
 
     public ParticleSystem runningParticles;
+    public ParticleSystem waterParticles;
 
     private Vector2 velocity = Vector2.zero;
     private Vector2 moveInput = Vector2.zero;
@@ -281,12 +282,23 @@ public class PlayerController : MonoBehaviour
         if (!water)
             return;
 
+        if (!isWater && waterParticles.isPlaying)
+            return;
+
         isWater = !isWater;
 
         if (isWater)
+        {
             transform.localScale = new Vector3(1.43f, 0.2f, 1.43f);
+            if (!waterParticles.isPlaying)
+                waterParticles.Play();
+        }
         else
+        {
             transform.localScale = Vector3.one * 1.43f;
+            if (waterParticles.isPlaying)
+                waterParticles.Stop();
+        }
     }
 
     private IEnumerator CoyoteTime()
