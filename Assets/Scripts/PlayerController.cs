@@ -65,6 +65,11 @@ public class PlayerController : MonoBehaviour
     public bool stone = false;
     public bool water = false;
 
+    [SerializeField] private List<AudioClip> waterSound;
+    [SerializeField] private List<AudioClip> stepSound;
+    [SerializeField] private float footstepPeriod;
+    private float footstepCounter;
+
     public bool canJump
     {
         get
@@ -89,6 +94,7 @@ public class PlayerController : MonoBehaviour
         renderer = GetComponent<SpriteRenderer>();
         animator = GetComponent<Animator>();
         attackHandler = GetComponent<AttackHandler>();
+        footstepCounter = footstepPeriod;
     }
 
     public void OnMove(InputAction.CallbackContext context)
@@ -376,6 +382,14 @@ public class PlayerController : MonoBehaviour
         }
 
         animator.SetFloat("Speed", Mathf.Abs(velocity.x));
+
+        footstepCounter -= Mathf.Abs(velocity.x) * Time.fixedDeltaTime;
+        if (footstepCounter < 0 && characterController.isGrounded)
+        {
+            if (isWater) AudioSource.PlayClipAtPoint(waterSound[Random.Range(0, waterSound.Count)], transform.position);
+            else AudioSource.PlayClipAtPoint(stepSound[Random.Range(0, stepSound.Count)], transform.position);
+            footstepCounter = footstepPeriod;
+        }
 
         if (Mathf.Abs(velocity.x) >= 0.75f && characterController.isGrounded)
         {
