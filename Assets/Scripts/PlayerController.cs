@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -9,6 +10,7 @@ public class PlayerController : MonoBehaviour
     private Vector2 velocity = Vector2.zero;
     private Vector2 moveInput = Vector2.zero;
     private CharacterController2D characterController;
+    private AttackHandler attackHandler;
     private new SpriteRenderer renderer;
     private Animator animator;
     private bool inAir;
@@ -27,6 +29,10 @@ public class PlayerController : MonoBehaviour
     public float pogoAngleTolerance = 30f;
     public float pogoSpeed = 5f;
     public float pogoMaxTime = 5f;
+
+    [SerializeField] private List<AudioClip> jumpSound;
+    [SerializeField] private List<AudioClip> dashSound;
+    [SerializeField] private List<AudioClip> landSound;
 
     public bool canJump
     {
@@ -48,6 +54,7 @@ public class PlayerController : MonoBehaviour
         characterController = GetComponent<CharacterController2D>();
         renderer = GetComponent<SpriteRenderer>();
         animator = GetComponent<Animator>();
+        attackHandler = GetComponent<AttackHandler>();
     }
 
     public void OnMove(InputAction.CallbackContext context)
@@ -59,6 +66,7 @@ public class PlayerController : MonoBehaviour
     {
         if (context.performed)
             StartCoroutine(JumpTimer());
+            
     }
 
     private void DoJump()
@@ -86,6 +94,9 @@ public class PlayerController : MonoBehaviour
         {
             if (canJump)
             {
+                int randomIndex = Random.Range(0, jumpSound.Count);
+                AudioClip randomSoundEffect = jumpSound[randomIndex];
+                AudioSource.PlayClipAtPoint(randomSoundEffect, transform.position);
                 DoJump();
                 break;
             }
@@ -131,6 +142,9 @@ public class PlayerController : MonoBehaviour
         }
 
         velocity += dashForce * moveInput;
+        int randomIndex = Random.Range(0, dashSound.Count);
+        AudioClip randomSoundEffect = dashSound[randomIndex];
+        AudioSource.PlayClipAtPoint(randomSoundEffect, transform.position);
         StartCoroutine(DoDash());
     }
 
@@ -150,8 +164,14 @@ public class PlayerController : MonoBehaviour
 
     public void OnAttack(InputAction.CallbackContext context)
     {
-        if (!context.performed || characterController.isGrounded)
+        if (!context.performed)
             return;
+
+        if (characterController.isGrounded)
+        {
+            attackHandler.Attack(!renderer.flipX);
+            return;
+        }
 
         float inputAngle = Mathf.Atan2(moveInput.y, moveInput.x) * Mathf.Rad2Deg;
 

@@ -92,7 +92,7 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 1.2714844, y: 1.0664062}
+  m_Size: {x: 1, y: 2}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -297,7 +297,7 @@ BoxCollider2D:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
     oldSize: {x: 1.2714844, y: 1.0664062}
-    newSize: {x: 1.2714844, y: 1.0664062}
+    newSize: {x: 1, y: 2}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
@@ -327,6 +327,18 @@ MonoBehaviour:
   pogoAngleTolerance: 30
   pogoSpeed: 5
   pogoMaxTime: 5
+  jumpSound:
+  - {fileID: 8300000, guid: 1fff562c4a0adbd4a91d3a3d656b3372, type: 3}
+  - {fileID: 8300000, guid: f655a813ca846ca49a2c47508ae7c71d, type: 3}
+  - {fileID: 8300000, guid: 0a4b2b2cac7106144a850bc27db9adde, type: 3}
+  dashSound:
+  - {fileID: 8300000, guid: d3caaceda4b99344b8d40330e95c3e47, type: 3}
+  - {fileID: 8300000, guid: 827f5a6a7f5c474448027105241353be, type: 3}
+  landSound:
+  - {fileID: 8300000, guid: 06ed7bea9ccc75a4586dbc213e4af332, type: 3}
+  - {fileID: 8300000, guid: 78ec123e169ea854582f753dcd82d02e, type: 3}
+  - {fileID: 8300000, guid: 9571478e274fdf14f8124b3c39e3c984, type: 3}
+  - {fileID: 8300000, guid: 04c26fbb66875644e9d3108a83d95376, type: 3}
 --- !u!114 &5470158894952523749
 MonoBehaviour:
   m_ObjectHideFlags: 0
