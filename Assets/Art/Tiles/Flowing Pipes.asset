@@ -19,7 +19,7 @@ MonoBehaviour:
   - m_Id: 2
     m_Sprites:
     - {fileID: 6261180780860757445, guid: c26d832b31c45a148862e1cb8098af05, type: 3}
-    m_GameObject: {fileID: 0}
+    m_GameObject: {fileID: 7236818779718300506, guid: f0df61dcf1a0df54bbd5d184c1f67baf, type: 3}
     m_MinAnimationSpeed: 1
     m_MaxAnimationSpeed: 1
     m_PerlinScale: 0.5
