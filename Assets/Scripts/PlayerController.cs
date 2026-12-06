@@ -313,6 +313,9 @@ public class PlayerController : MonoBehaviour
             transform.localScale = Vector3.one * 1.43f;
             if (waterParticles.isPlaying)
                 waterParticles.Stop();
+            int randomIndex = Random.Range(0, wetSound.Count);
+            AudioClip randomSoundEffect = wetSound[randomIndex];
+            AudioSource.PlayClipAtPoint(randomSoundEffect, transform.position);
         }
     }
 
