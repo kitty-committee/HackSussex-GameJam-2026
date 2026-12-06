@@ -66,9 +66,14 @@ public class PlayerController : MonoBehaviour
     public bool stone = false;
     public bool water = false;
 
-    [SerializeField] private List<AudioClip> waterSound;
-    [SerializeField] private List<AudioClip> stepSound;
-    [SerializeField] private float footstepPeriod;
+    [SerializeField]
+    private List<AudioClip> waterSound;
+
+    [SerializeField]
+    private List<AudioClip> stepSound;
+
+    [SerializeField]
+    private float footstepPeriod;
     private float footstepCounter;
 
     public bool canJump
@@ -401,8 +406,16 @@ public class PlayerController : MonoBehaviour
         footstepCounter -= Mathf.Abs(velocity.x) * Time.fixedDeltaTime;
         if (footstepCounter < 0 && characterController.isGrounded)
         {
-            if (isWater) AudioSource.PlayClipAtPoint(waterSound[Random.Range(0, waterSound.Count)], transform.position);
-            else AudioSource.PlayClipAtPoint(stepSound[Random.Range(0, stepSound.Count)], transform.position);
+            if (isWater)
+                AudioSource.PlayClipAtPoint(
+                    waterSound[Random.Range(0, waterSound.Count)],
+                    transform.position
+                );
+            else
+                AudioSource.PlayClipAtPoint(
+                    stepSound[Random.Range(0, stepSound.Count)],
+                    transform.position
+                );
             footstepCounter = footstepPeriod;
         }
 
@@ -434,5 +447,10 @@ public class PlayerController : MonoBehaviour
     void Update()
     {
         Debug.DrawRay(transform.position, moveInput * pogoRadius, Color.green, Time.deltaTime);
+    }
+
+    void OnTriggerEnter2D(Collision2D col)
+    {
+        Debug.Log(col.gameObject.name);
     }
 }
