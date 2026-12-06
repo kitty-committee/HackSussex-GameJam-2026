@@ -227,6 +227,22 @@ MonoBehaviour:
         m_CallState: 2
     m_ActionId: 0e7a5dd6-3774-4752-a77a-0ef6b9eb0df2
     m_ActionName: 'Player/Dash[/Keyboard/tab,/XInputControllerWindows/buttonEast]'
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2350968315714173249}
+        m_TargetAssemblyTypeName: PlayerController, Assembly-CSharp
+        m_MethodName: OnStone
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: e26d122c-adfd-4b03-a23b-c65f8677dd0e
+    m_ActionName: 'Player/Stone[/Gamepad/buttonNorth,/Keyboard/q]'
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
   m_DefaultActionMap: Player
@@ -322,12 +338,13 @@ MonoBehaviour:
   jumpHeight: 5.36
   playerHeight: 2
   jumpBufferTime: 0.1
-  dashForce: 10
+  dashForce: 25
   wallJumpAngle: 45
   pogoRadius: 10
   pogoAngleTolerance: 30
   pogoSpeed: 5
   pogoMaxTime: 5
+  isStone: 0
   jumpSound:
   - {fileID: 8300000, guid: 1fff562c4a0adbd4a91d3a3d656b3372, type: 3}
   - {fileID: 8300000, guid: f655a813ca846ca49a2c47508ae7c71d, type: 3}
@@ -363,7 +380,7 @@ MonoBehaviour:
   oneWayPlatformMask:
     serializedVersion: 2
     m_Bits: 0
-  slopeLimit: 30
+  slopeLimit: 60
   jumpingThreshold: 0.07
   slopeSpeedMultiplier:
     serializedVersion: 2
