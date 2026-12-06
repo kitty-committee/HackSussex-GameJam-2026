@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 2350968315714173249}
   - component: {fileID: 5470158894952523749}
   - component: {fileID: 4908083070194939711}
+  - component: {fileID: 3965106872930356597}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -421,3 +422,17 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &3965106872930356597
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4858875005225928207}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a2eb3747e8853453b5e17b12cd326b1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AttackHandler
+  AttackEffect: {fileID: 8854583335783708712, guid: def3ed223aed7113389d663a351f65aa, type: 3}
+  attackDuration: 0.5
