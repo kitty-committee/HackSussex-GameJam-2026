@@ -9,6 +9,7 @@ public class PlayerController : MonoBehaviour
 
     public ParticleSystem runningParticles;
     public ParticleSystem waterParticles;
+    public GameObject dashParticles;
 
     private Vector2 velocity = Vector2.zero;
     private Vector2 moveInput = Vector2.zero;
@@ -58,6 +59,8 @@ public class PlayerController : MonoBehaviour
 
     [SerializeField]
     private List<AudioClip> stoneSound;
+    [SerializeField]
+    private List<AudioClip> fireAudio;
 
     [Header("Element abilities")]
     public bool wind = false;
@@ -183,10 +186,27 @@ public class PlayerController : MonoBehaviour
                 airborneDashCount++;
         }
 
+        GameObject ps = Instantiate(
+            dashParticles,
+            transform.position,
+            Quaternion.Euler(new Vector3(0f, renderer.flipX ? 0f : 180f, 0f))
+        );
+        StartCoroutine(KillParticleSystem(ps.GetComponent<ParticleSystem>()));
+
         velocity += new Vector2(dashForce.x * moveInput.x, dashForce.y * moveInput.y);
         int randomIndex = Random.Range(0, dashSound.Count);
         AudioClip randomSoundEffect = dashSound[randomIndex];
         AudioSource.PlayClipAtPoint(randomSoundEffect, transform.position);
+    }
+
+    private IEnumerator KillParticleSystem(ParticleSystem ps)
+    {
+        while (ps.isPlaying)
+        {
+            yield return null;
+        }
+
+        Destroy(ps.gameObject);
     }
 
     public void OnAttack(InputAction.CallbackContext context)
@@ -204,6 +224,9 @@ public class PlayerController : MonoBehaviour
             Quaternion rotation = Quaternion.Euler(
                 new Vector3(0f, 0f, 90f * (leftFlipped ? -1f : 1f))
             );
+            int randomIndex = Random.Range(0, fireAudio.Count);
+            AudioClip randomSoundEffect = fireAudio[randomIndex];
+            AudioSource.PlayClipAtPoint(randomSoundEffect, transform.position);
             attackHandler.Attack(rotation, offset);
             return;
         }
@@ -319,6 +342,9 @@ public class PlayerController : MonoBehaviour
             transform.localScale = Vector3.one * 1.43f;
             if (waterParticles.isPlaying)
                 waterParticles.Stop();
+            int randomIndex = Random.Range(0, wetSound.Count);
+            AudioClip randomSoundEffect = wetSound[randomIndex];
+            AudioSource.PlayClipAtPoint(randomSoundEffect, transform.position);
         }
     }
 
