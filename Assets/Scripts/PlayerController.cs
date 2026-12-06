@@ -1,9 +1,12 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class PlayerController : MonoBehaviour
 {
+    public static PlayerController instance { get; private set; }
+
     private Vector2 velocity = Vector2.zero;
     private Vector2 moveInput = Vector2.zero;
     private CharacterController2D characterController;
@@ -27,6 +30,10 @@ public class PlayerController : MonoBehaviour
     public float pogoSpeed = 5f;
     public float pogoMaxTime = 5f;
 
+    [SerializeField] private List<AudioClip> jumpSound;
+    [SerializeField] private List<AudioClip> dashSound;
+    [SerializeField] private List<AudioClip> landSound;
+
     public bool canJump
     {
         get
@@ -35,6 +42,11 @@ public class PlayerController : MonoBehaviour
                 || characterController.collisionState.left
                 || characterController.collisionState.right;
         }
+    }
+
+    private void Awake()
+    {
+        instance = this;
     }
 
     void Start()
@@ -54,6 +66,7 @@ public class PlayerController : MonoBehaviour
     {
         if (context.performed)
             StartCoroutine(JumpTimer());
+            
     }
 
     private void DoJump()
@@ -81,6 +94,9 @@ public class PlayerController : MonoBehaviour
         {
             if (canJump)
             {
+                int randomIndex = Random.Range(0, jumpSound.Count);
+                AudioClip randomSoundEffect = jumpSound[randomIndex];
+                AudioSource.PlayClipAtPoint(randomSoundEffect, transform.position);
                 DoJump();
                 break;
             }
@@ -126,6 +142,9 @@ public class PlayerController : MonoBehaviour
         }
 
         velocity += dashForce * moveInput;
+        int randomIndex = Random.Range(0, dashSound.Count);
+        AudioClip randomSoundEffect = dashSound[randomIndex];
+        AudioSource.PlayClipAtPoint(randomSoundEffect, transform.position);
         StartCoroutine(DoDash());
     }
 

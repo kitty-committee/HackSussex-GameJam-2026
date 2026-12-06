@@ -36,6 +36,11 @@ public class ProjectileAttack : MonoBehaviour
             Destroy(other.gameObject);
             Destroy(this.gameObject);
         }
+        else if (other.CompareTag("Enemy"))
+        {
+            Debug.Log("Hit Enemy: " + other.name);
+
+        }
         else 
         {
             Destroy(this.gameObject);
