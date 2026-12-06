@@ -119,6 +119,11 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!198 &458252064 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 9171486954621661016, guid: e2b5b7c68985c2e828ae1e3dcb9e4410, type: 3}
+  m_PrefabInstance: {fileID: 1443270448}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &982634494
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -276,16 +281,16 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 2350968315714173249, guid: e2b5b7c68985c2e828ae1e3dcb9e4410, type: 3}
-      propertyPath: dashForce
-      value: 25
-      objectReference: {fileID: 0}
+      propertyPath: waterParticles
+      value: 
+      objectReference: {fileID: 458252064}
+    - target: {fileID: 4239705045480634670, guid: e2b5b7c68985c2e828ae1e3dcb9e4410, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 83aab60e628a033e79277edf25d33689, type: 2}
     - target: {fileID: 4858875005225928207, guid: e2b5b7c68985c2e828ae1e3dcb9e4410, type: 3}
       propertyPath: m_Name
       value: Player
-      objectReference: {fileID: 0}
-    - target: {fileID: 5470158894952523749, guid: e2b5b7c68985c2e828ae1e3dcb9e4410, type: 3}
-      propertyPath: slopeLimit
-      value: 60
       objectReference: {fileID: 0}
     - target: {fileID: 5879909262424027812, guid: e2b5b7c68985c2e828ae1e3dcb9e4410, type: 3}
       propertyPath: m_LocalPosition.x
@@ -325,6 +330,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5879909262424027812, guid: e2b5b7c68985c2e828ae1e3dcb9e4410, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8171327401587867818, guid: e2b5b7c68985c2e828ae1e3dcb9e4410, type: 3}
+      propertyPath: m_Name
+      value: water
+      objectReference: {fileID: 0}
+    - target: {fileID: 9171486954621661016, guid: e2b5b7c68985c2e828ae1e3dcb9e4410, type: 3}
+      propertyPath: playOnAwake
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
