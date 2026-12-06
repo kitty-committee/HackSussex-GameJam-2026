@@ -171,7 +171,7 @@ public class PlayerController : MonoBehaviour
 
     public void OnAttack(InputAction.CallbackContext context)
     {
-        if (!context.performed || characterController.isGrounded)
+        if (!context.performed)
             return;
 
         if (characterController.isGrounded)
