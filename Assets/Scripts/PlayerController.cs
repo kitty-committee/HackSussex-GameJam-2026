@@ -82,8 +82,6 @@ public class PlayerController : MonoBehaviour
     [SerializeField]
     private float footstepPeriod;
 
-    [SerializeField]
-    public Vector3 respawnPoint;
     private float footstepCounter;
 
     public bool canJump
