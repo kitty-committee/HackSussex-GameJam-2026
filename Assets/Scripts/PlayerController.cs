@@ -93,7 +93,7 @@ public class PlayerController : MonoBehaviour
                     || characterController.collisionState.left
                     || characterController.collisionState.right
                     || coyote
-                ) && !isWater;
+                ) && !isWater && !isStone;
         }
     }
 
@@ -184,7 +184,7 @@ public class PlayerController : MonoBehaviour
         if (!context.performed)
             return;
 
-        if (!wind || isWater)
+        if (!wind || isWater || isStone)
             return;
 
         if (dashing)
@@ -226,7 +226,7 @@ public class PlayerController : MonoBehaviour
         if (!context.performed)
             return;
 
-        if (!fire || isWater)
+        if (!fire || isWater || isStone)
             return;
 
         if (characterController.isGrounded)
@@ -328,6 +328,8 @@ public class PlayerController : MonoBehaviour
 
     public void OnWater(InputAction.CallbackContext context)
     {
+        if (isStone) return;
+
         if (!context.performed)
             return;
 
@@ -369,6 +371,8 @@ public class PlayerController : MonoBehaviour
 
     void FixedUpdate()
     {
+        animator.SetBool("Stone", isStone);
+
         if (characterController.isGrounded)
         {
             // Applying slight downward velocity to keep grounded value stable
@@ -391,7 +395,7 @@ public class PlayerController : MonoBehaviour
             StartCoroutine(CoyoteTime());
         }
 
-        velocity.x += moveInput.x * moveAcceleration * Time.fixedDeltaTime;
+        if (!isStone) velocity.x += moveInput.x * moveAcceleration * Time.fixedDeltaTime;
         velocity.x -= drag * velocity.x * Time.fixedDeltaTime;
 
         if (Mathf.Abs(velocity.x) <= 0.01f)
@@ -456,7 +460,7 @@ public class PlayerController : MonoBehaviour
         else if (!characterController.isGrounded)
             inAir = true;
 
-        animator.SetBool("Falling", velocity.y < 0 && !characterController.isGrounded);
+        animator.SetBool("Falling", velocity.y < 0 && !characterController.isGrounded && !isStone);
     }
 
     public IEnumerator respawn()
