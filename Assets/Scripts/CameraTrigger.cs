@@ -35,14 +35,13 @@ public class CameraTrigger : MonoBehaviour
 
     private void OnDrawGizmos()
     {
-        Gizmos.color = new Color(1f, 0f, 0f, 0.25f);
+        Gizmos.color = new Color(1f, 0f, 1f, 0.25f);
         Gizmos.DrawCube(collider.bounds.center, collider.bounds.size);
         if (newLocation == null)
         {
             if (!trackPlayer) Gizmos.DrawIcon(transform.position, "warning");
         } else
         {
-            Gizmos.color = Color.darkRed;
             Rect rect = Camera.main.GetScreenRect();
             Gizmos.DrawWireCube(newLocation.transform.position, rect.size);
         }
