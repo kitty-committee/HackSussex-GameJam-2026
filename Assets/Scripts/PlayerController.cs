@@ -61,6 +61,7 @@ public class PlayerController : MonoBehaviour
 
     [SerializeField]
     private List<AudioClip> stoneSound;
+
     [SerializeField]
     private List<AudioClip> fireAudio;
 
@@ -70,13 +71,19 @@ public class PlayerController : MonoBehaviour
     public bool stone = false;
     public bool water = false;
 
-    [SerializeField] private List<AudioClip> waterSound;
-    [SerializeField] private List<AudioClip> stepSound;
-    [SerializeField] private float footstepPeriod;
+    [SerializeField]
+    private List<AudioClip> waterSound;
 
     [SerializeField] public Vector3 respawnPoint;
     [SerializeField] private RawImage Black;
+    [SerializeField]
+    private List<AudioClip> stepSound;
 
+    [SerializeField]
+    private float footstepPeriod;
+
+    [SerializeField]
+    public Vector3 respawnPoint;
     private float footstepCounter;
 
     public bool canJump
@@ -416,8 +423,16 @@ public class PlayerController : MonoBehaviour
         footstepCounter -= Mathf.Abs(velocity.x) * Time.fixedDeltaTime;
         if (footstepCounter < 0 && characterController.isGrounded)
         {
-            if (isWater) AudioSource.PlayClipAtPoint(waterSound[Random.Range(0, waterSound.Count)], transform.position);
-            else AudioSource.PlayClipAtPoint(stepSound[Random.Range(0, stepSound.Count)], transform.position);
+            if (isWater)
+                AudioSource.PlayClipAtPoint(
+                    waterSound[Random.Range(0, waterSound.Count)],
+                    transform.position
+                );
+            else
+                AudioSource.PlayClipAtPoint(
+                    stepSound[Random.Range(0, stepSound.Count)],
+                    transform.position
+                );
             footstepCounter = footstepPeriod;
         }
 
@@ -446,9 +461,8 @@ public class PlayerController : MonoBehaviour
         animator.SetBool("Falling", velocity.y < 0 && !characterController.isGrounded);
     }
 
-    public IEnumerator respawn() 
-    {
-        
+    public IEnumerator respawn()
+    {        
         float alpha = 1.0f; //1 is opaque, 0 is transparent
         Color currColor = Black.color;
         float a = 0f;
@@ -469,12 +483,15 @@ public class PlayerController : MonoBehaviour
             Black.color = currColor;
             a = a - 0.1f;
         }
-
     }
-
 
     void Update()
     {
         Debug.DrawRay(transform.position, moveInput * pogoRadius, Color.green, Time.deltaTime);
+    }
+
+    void OnTriggerEnter2D(Collision2D col)
+    {
+        Debug.Log(col.gameObject.name);
     }
 }
