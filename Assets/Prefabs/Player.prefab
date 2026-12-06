@@ -244,6 +244,22 @@ MonoBehaviour:
         m_CallState: 2
     m_ActionId: e26d122c-adfd-4b03-a23b-c65f8677dd0e
     m_ActionName: 'Player/Stone[/Gamepad/buttonNorth,/Keyboard/q]'
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2350968315714173249}
+        m_TargetAssemblyTypeName: PlayerController, Assembly-CSharp
+        m_MethodName: OnWater
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: 08aa7a1a-e863-42ac-9853-96a4d90fdd04
+    m_ActionName: Player/Water
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
   m_DefaultActionMap: Player
@@ -320,7 +336,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.621438, y: 1.6040323}
+  m_Size: {x: 0.8, y: 1.6040323}
   m_EdgeRadius: 0
 --- !u!114 &2350968315714173249
 MonoBehaviour:
@@ -351,6 +367,7 @@ MonoBehaviour:
   wallJumpModifier: {x: 2.5, y: 1.5}
   coyoteTime: 0.1
   isStone: 0
+  isWater: 0
   jumpSound:
   - {fileID: 8300000, guid: 1fff562c4a0adbd4a91d3a3d656b3372, type: 3}
   - {fileID: 8300000, guid: f655a813ca846ca49a2c47508ae7c71d, type: 3}
@@ -363,6 +380,10 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 78ec123e169ea854582f753dcd82d02e, type: 3}
   - {fileID: 8300000, guid: 9571478e274fdf14f8124b3c39e3c984, type: 3}
   - {fileID: 8300000, guid: 04c26fbb66875644e9d3108a83d95376, type: 3}
+  wind: 1
+  fire: 1
+  stone: 1
+  water: 1
 --- !u!114 &5470158894952523749
 MonoBehaviour:
   m_ObjectHideFlags: 0
