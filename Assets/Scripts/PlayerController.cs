@@ -10,6 +10,7 @@ public class PlayerController : MonoBehaviour
     private Vector2 velocity = Vector2.zero;
     private Vector2 moveInput = Vector2.zero;
     private CharacterController2D characterController;
+    private AttackHandler attackHandler;
     private new SpriteRenderer renderer;
     private Animator animator;
     private bool inAir;
@@ -61,6 +62,7 @@ public class PlayerController : MonoBehaviour
         characterController = GetComponent<CharacterController2D>();
         renderer = GetComponent<SpriteRenderer>();
         animator = GetComponent<Animator>();
+        attackHandler = GetComponent<AttackHandler>();
     }
 
     public void OnMove(InputAction.CallbackContext context)
