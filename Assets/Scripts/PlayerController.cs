@@ -17,18 +17,23 @@ public class PlayerController : MonoBehaviour
     private bool dashing = false;
     private int airborneDashCount = 0;
     private bool rushing = false;
+    private bool coyote = false;
 
     public float moveSpeed = 1f;
+    public float moveAcceleration = 1f;
+    public float drag = 1f;
     public float gravityValue = -9.81f;
     public float jumpHeight = 5f;
     public float playerHeight = 2f;
     public float jumpBufferTime = 0.1f;
-    public float dashForce = 10f;
+    public Vector2 dashForce = Vector2.one;
     public float wallJumpAngle = 45f;
     public float pogoRadius = 5f;
     public float pogoAngleTolerance = 30f;
     public float pogoSpeed = 5f;
     public float pogoMaxTime = 5f;
+    public Vector2 wallJumpModifier = Vector2.one;
+    public float coyoteTime = 0.1f;
 
     [HideInInspector]
     public bool isStone = false;
@@ -48,7 +53,8 @@ public class PlayerController : MonoBehaviour
         {
             return characterController.isGrounded
                 || characterController.collisionState.left
-                || characterController.collisionState.right;
+                || characterController.collisionState.right
+                || coyote;
         }
     }
 
@@ -127,8 +133,8 @@ public class PlayerController : MonoBehaviour
     {
         moveInput = Vector2.zero;
         float v_comp = (Mathf.Sqrt(jumpHeight * -2f * gravityValue)) * (Mathf.Sqrt(2f) / 2f);
-        velocity.x = v_comp * (left ? 1f : -1f);
-        velocity.y = v_comp * 1.5f;
+        velocity.x = v_comp * (left ? 1f : -1f) * wallJumpModifier.x;
+        velocity.y = v_comp * wallJumpModifier.y;
         StartCoroutine(WaitForEndOfJump());
     }
 
@@ -148,43 +154,10 @@ public class PlayerController : MonoBehaviour
                 airborneDashCount++;
         }
 
-        velocity += dashForce * moveInput;
+        velocity += new Vector2(dashForce.x * moveInput.x, dashForce.y * moveInput.y);
         int randomIndex = Random.Range(0, dashSound.Count);
         AudioClip randomSoundEffect = dashSound[randomIndex];
         AudioSource.PlayClipAtPoint(randomSoundEffect, transform.position);
-        StartCoroutine(DoDash());
-    }
-
-    private IEnumerator DoDash()
-    {
-        dashing = true;
-        float timeElapsed = 0f;
-        while (timeElapsed < 0.5f)
-        {
-            if (
-                characterController.collisionState.above || characterController.collisionState.below
-            )
-            {
-                velocity.y = 0f;
-            }
-
-            if (characterController.collisionState.left || characterController.collisionState.right)
-            {
-                velocity.x = 0f;
-            }
-
-            yield return new WaitForFixedUpdate();
-            timeElapsed += Time.fixedDeltaTime;
-        }
-
-        dashing = false;
-
-        while (!characterController.isGrounded)
-        {
-            yield return null;
-        }
-
-        velocity = Vector2.zero;
     }
 
     public void OnAttack(InputAction.CallbackContext context)
@@ -240,15 +213,15 @@ public class PlayerController : MonoBehaviour
         rushing = true;
 
         Vector3 targetPosition = target.transform.position + (Vector3.up * playerHeight);
-        Vector3 _v = targetPosition - transform.position;
-        Vector2 targetVelocity = new Vector2(_v.x, _v.y);
-
-        velocity = targetVelocity * pogoSpeed;
 
         float timeElapsed = 0f;
         bool success = true;
         while ((targetPosition - transform.position).magnitude >= 1f)
         {
+            Vector3 _v = targetPosition - transform.position;
+            Vector2 targetVelocity = new Vector2(_v.x, _v.y);
+            velocity = targetVelocity.normalized * pogoSpeed;
+
             yield return new WaitForFixedUpdate();
 
             timeElapsed += Time.fixedDeltaTime;
@@ -280,6 +253,13 @@ public class PlayerController : MonoBehaviour
         isStone = !isStone;
     }
 
+    private IEnumerator CoyoteTime()
+    {
+        coyote = true;
+        yield return new WaitForSeconds(coyoteTime);
+        coyote = false;
+    }
+
     void FixedUpdate()
     {
         if (characterController.isGrounded)
@@ -296,25 +276,34 @@ public class PlayerController : MonoBehaviour
             velocity.y = 0f;
         }
 
+        if (
+            !characterController.isGrounded
+            && characterController.collisionState.wasGroundedLastFrame
+        )
+        {
+            StartCoroutine(CoyoteTime());
+        }
+
+        velocity.x += moveInput.x * moveAcceleration * Time.fixedDeltaTime;
+        velocity.x -= drag * velocity.x * Time.fixedDeltaTime;
+
+        if (Mathf.Abs(velocity.x) <= 0.01f)
+        {
+            velocity.x = 0f;
+        }
+
         // Apply gravity
         if (!rushing)
-            velocity.y += gravityValue * Time.deltaTime;
+            velocity.y += gravityValue * Time.fixedDeltaTime;
 
-        Vector2 finalMove =
-            velocity
-            + (
-                rushing || dashing || (velocity.x != 0f)
-                    ? Vector2.zero
-                    : new Vector2(moveInput.x, 0f) * moveSpeed
-            );
-        characterController.move(finalMove * Time.deltaTime);
+        characterController.move(velocity * Time.fixedDeltaTime);
 
-        if (finalMove.x > 0)
+        if (velocity.x > 0)
             renderer.flipX = true;
-        else if (finalMove.x < 0)
+        else if (velocity.x < 0)
             renderer.flipX = false;
 
-        animator.SetFloat("Speed", Mathf.Abs(finalMove.x));
+        animator.SetFloat("Speed", Mathf.Abs(velocity.x));
 
         if (inAir)
         {
@@ -327,7 +316,7 @@ public class PlayerController : MonoBehaviour
         else if (!characterController.isGrounded)
             inAir = true;
 
-        animator.SetBool("Falling", finalMove.y < 0 && !characterController.isGrounded);
+        animator.SetBool("Falling", velocity.y < 0 && !characterController.isGrounded);
     }
 
     void Update()

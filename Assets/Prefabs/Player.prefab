@@ -334,16 +334,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   moveSpeed: 12.2
+  moveAcceleration: 200
+  drag: 10
   gravityValue: -49.9
   jumpHeight: 5.36
   playerHeight: 2
   jumpBufferTime: 0.1
-  dashForce: 25
+  dashForce: {x: 50, y: 20}
   wallJumpAngle: 45
   pogoRadius: 10
   pogoAngleTolerance: 30
-  pogoSpeed: 5
+  pogoSpeed: 50
   pogoMaxTime: 5
+  wallJumpModifier: {x: 2.5, y: 1.5}
+  coyoteTime: 0.1
   isStone: 0
   jumpSound:
   - {fileID: 8300000, guid: 1fff562c4a0adbd4a91d3a3d656b3372, type: 3}

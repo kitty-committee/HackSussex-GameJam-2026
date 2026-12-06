@@ -16,24 +16,18 @@ public class FlameAttack : MonoBehaviour
     void Start()
     {
         this.gameObject.SetActive(true);
-        StartCoroutine(Lifespan());
-    }
-
-    IEnumerator Lifespan()
-    {
         Collider2D[] hitColliders = Physics2D.OverlapCircleAll(FUCKYOU.position, 10.0f);
         for (int i = 0; i < hitColliders.Length; i++)
         {
             if (hitColliders[i].CompareTag("Enemy"))
             {
                 Debug.Log("Hit Enemy: " + hitColliders[i].name);
-                if (hitColliders[i].GetComponent<EnemyHandler>().isDamaged == false)
+                EnemyHandler handler = hitColliders[i].transform.parent.GetComponent<EnemyHandler>();
+                if (handler != null && handler.isDamaged == false)
                 {
-                    StartCoroutine(hitColliders[i].GetComponent<EnemyHandler>().TakeDamage(damage));
+                    StartCoroutine(handler.TakeDamage(damage));
                 }
             }
         }
-
-        yield break;
     }
 }
