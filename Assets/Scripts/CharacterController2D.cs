@@ -215,6 +215,7 @@ public class CharacterController2D : MonoBehaviour
 
     public void OnTriggerEnter2D(Collider2D col)
     {
+        Debug.Log("Character controller collided with " + col.gameObject.name);
         if (onTriggerEnterEvent != null)
             onTriggerEnterEvent(col);
     }

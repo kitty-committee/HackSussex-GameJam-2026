@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class Breakable : MonoBehaviour
@@ -30,14 +29,18 @@ public class Breakable : MonoBehaviour
         AudioSource.PlayClipAtPoint(randomSoundEffect, transform.position);
         Destroy(this);
     }
-    public void onCollision2D(Collider2D other)
+    public void OnTriggerEnter2D(Collider2D other)
     {
         if (other.CompareTag("Player"))
         {
-            if (other.GetComponent<PlayerController>().isStone == true)
+            if (other.GetComponent<PlayerController>().isStone == false)
             {
+
+                Debug.Log("Hit Player: " + other.name);
                 Break();
             }
         }
+
     }
+
 }
